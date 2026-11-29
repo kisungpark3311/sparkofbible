@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1329">
+<title>떡과 물, 그리고 속울음을 기다리는 곁 — 『샬롬 닥터』를 추천하며 — 1단 지면</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  @import url('https://cdn.jsdelivr.net/font-kopub/1.0/KoPubBatang.css');
+
+  :root{
+    --ink:#24302c;
+    --ink-2:#24302c;
+    --mute:#64748b;
+    --rule:#d8d0c6;
+    --rust:#9a4a2e;
+    --accent:#2563eb;
+    --paper:#fffdf8;
+    --desk:#e8e4de;
+    --toolbar-bg:rgba(255, 253, 248, 0.95);
+    --btn-bg:#f8fafc;
+    --body-size:18px;
+    --pull-size:18px;
+    --addr-size:18px;
+  }
+
+  [data-theme="dark"]{
+    --ink:#f1f5f9;
+    --ink-2:#f1f5f9;
+    --mute:#94a3b8;
+    --rule:#233554;
+    --rust:#60a5fa;
+    --accent:#3b82f6;
+    --paper:#152238;
+    --desk:#0b1329;
+    --toolbar-bg:rgba(21, 34, 56, 0.95);
+    --btn-bg:#0b1329;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background-color:var(--desk);
+    color:var(--ink);
+    font-family:'KoPub Batang', 'KoPubWorldBatang', serif;
+    line-height:1.8;
+    word-break:keep-all;
+    padding:0 0 110px;
+    transition:background-color .2s, color .2s;
+  }
+
+  /* ---------- 상단 고정 툴바 (우측 상단 글자크기 · 음영변화 · 복사 · 공유) ---------- */
+  #top-toolbar{
+    position:sticky;
+    top:0;
+    height:60px;
+    background:var(--toolbar-bg);
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    z-index:50;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    margin-bottom:32px;
+    transition:background-color .2s, border-color .2s;
+  }
+  .toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    overflow:hidden;
+  }
+  .current-section-title{
+    font-family:'Pretendard', sans-serif;
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .tool-btn{
+    background:var(--btn-bg);
+    border:1px solid var(--rule);
+    color:var(--ink);
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:0.85rem;
+    font-family:'Pretendard', sans-serif;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    transition:all .2s;
+  }
+  .tool-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  .tool-btn:active{
+    transform:scale(.96);
+  }
+  #fontScaleDisplay{
+    font-size:0.85rem;
+    font-family:'Pretendard', sans-serif;
+    font-weight:600;
+    min-width:44px;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  /* ---------- page (A4, 794×1123) ---------- */
+  .page{
+    width:794px; min-height:1123px;
+    margin:0 auto 40px;
+    background:var(--paper);
+    box-shadow:0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.14);
+    padding:44px 60px 28px;
+    display:flex; flex-direction:column;
+    transition:background-color .2s, color .2s, box-shadow .2s;
+  }
+  .runhead{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+    padding-bottom:10px; border-bottom:1px solid var(--ink);
+    font-size:12px; letter-spacing:.08em;
+  }
+  .runhead b{font-weight:700}
+  .runhead span{color:var(--mute); white-space:nowrap}
+
+  .kicker{
+    margin:32px 0 0;
+    font-size:13px; font-weight:500;
+    letter-spacing:1px; color:var(--rust);
+  }
+  h1{
+    margin:12px 0 16px;
+    font-size:26px; line-height:1.4; font-weight:700; letter-spacing:-0.5px;
+    color:var(--ink);
+    word-break:keep-all;
+  }
+
+  /* ---------- 중간제목 (3개 내외 · 좌측 포인트 보더) ---------- */
+  h2.subhead{
+    margin:6px 0 14px;
+    padding:3px 0 3px 11px;
+    border-left:3.5px solid var(--rust);
+    font-family:'Pretendard', 'KoPub Batang', sans-serif;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:700;
+    letter-spacing:-0.3px;
+    color:var(--rust);
+    word-break:keep-all;
+  }
+  h2.subhead .subhead-num{
+    font-family:'KoPub Batang', serif;
+    font-weight:700;
+    margin-right:5px;
+    opacity:0.92;
+  }
+
+  /* ---------- figure (페이지 상단 전폭 컷 일러스트) ---------- */
+  figure{
+    margin:18px 0 26px;
+    width:100%;
+  }
+  .photo{
+    position:relative;
+    height:160px;
+    overflow:hidden;
+    background:#1a222d;
+    border-radius:2px;
+  }
+  .photo svg{display:block; width:100%; height:100%}
+  .photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:center;}
+  .cut-caption{
+    margin-top:6px;
+    font-family:'Pretendard', sans-serif;
+    font-size:11.5px;
+    color:var(--mute);
+    letter-spacing:.02em;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .cut-caption span:first-child{
+    font-weight:600;
+    color:var(--ink);
+  }
+  .cut-caption span:last-child{
+    font-style:italic;
+    opacity:0.88;
+    white-space:nowrap;
+  }
+
+  .night{
+    background:
+      radial-gradient(1.4px 1.4px at 12% 22%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 22% 58%, #f6e7b8 60%, transparent),
+      radial-gradient(1.6px 1.6px at 31% 14%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 41% 70%, #fff 60%, transparent),
+      radial-gradient(1.2px 1.2px at 48% 35%, #f6e7b8 60%, transparent),
+      radial-gradient(1px 1px at 57% 12%, #fff 60%, transparent),
+      radial-gradient(1.4px 1.4px at 82% 62%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 90% 20%, #f6e7b8 60%, transparent),
+      radial-gradient(1.2px 1.2px at 94% 78%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 6% 80%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 66% 84%, #f6e7b8 60%, transparent),
+      radial-gradient(120% 90% at 70% 10%, #2c3a63 0%, #141b30 70%);
+  }
+  .night::before,.night::after{content:""; position:absolute; background:rgba(255,255,255,.10)}
+  .night::before{left:50%; top:0; bottom:0; width:6px; transform:translateX(-50%)}
+  .night::after{left:0; right:0; top:50%; height:6px}
+  .moon{
+    position:absolute; left:68%; top:18%;
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(90deg, transparent 50%, #f3d27c 50%);
+    filter:drop-shadow(0 0 12px rgba(243,210,124,.45));
+  }
+
+  /* ---------- body (AI-HTML 서체·굵기·크기·행간 + 핵심 구절 형광·볼드 강조) ---------- */
+  .body{
+    display:block;
+    font-size:var(--body-size);
+    transition:font-size .2s ease;
+  }
+  .body::after{
+    content:"";
+    display:table;
+    clear:both;
+  }
+  .body p{
+    margin:0 0 24px 0;
+  }
+  .body p.dc::first-letter{
+    float:left; margin:4px 12px 0 0;
+    font-size:52px; line-height:.9; font-weight:700; color:var(--rust);
+  }
+  .body p.pull{
+    margin:20px 0 24px; padding:4px 0 4px 20px;
+    border-left:3px solid var(--rust);
+    font-size:var(--pull-size); line-height:1.8; font-weight:400; color:var(--ink);
+  }
+  .break{display:block; width:36px; height:1px; margin:20px auto 26px; background:var(--rust)}
+
+  /* 핵심 구절 형광펜 + 볼드체 강조 (은은한 웜 골드 톤) */
+  mark.hl, .hl{
+    background:linear-gradient(to top, rgba(250, 204, 21, 0.24) 46%, transparent 46%);
+    color:var(--ink);
+    font-weight:700;
+    padding:0 2px;
+    border-radius:2px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  strong.kw, .kw, .body strong, .address strong{
+    font-weight:700;
+    color:var(--ink);
+  }
+  [data-theme="dark"] mark.hl, [data-theme="dark"] .hl{
+    background:linear-gradient(to top, rgba(234, 179, 8, 0.22) 46%, transparent 46%);
+    color:#fef3c7;
+    font-weight:700;
+  }
+
+  /* 결미 단락 */
+  .address{
+    margin:12px 0 6px; padding:22px 0 2px;
+    border-top:1px solid var(--ink);
+    font-size:var(--addr-size);
+    transition:font-size .2s ease;
+  }
+  .address p{
+    margin:0 0 24px 0;
+    font-weight:400;
+  }
+
+  .foot{
+    margin-top:auto; padding-top:12px;
+    border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between;
+    font-size:12px; color:var(--mute); letter-spacing:.04em;
+  }
+
+  /* ---------- zoom control ---------- */
+  .zoom{
+    position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:4px;
+    padding:6px 10px; border-radius:999px;
+    background:var(--paper); border:1px solid var(--rule);
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+    font-family:'Pretendard', sans-serif;
+    z-index:10;
+  }
+  .zoom button{
+    width:40px; height:40px; border:0; border-radius:50%; background:transparent;
+    color:var(--mute); cursor:pointer; display:grid; place-items:center;
+  }
+  .zoom button:hover{background:var(--btn-bg); color:var(--ink)}
+  .zoom output{min-width:56px; text-align:center; font-size:13.5px; font-weight:600; color:var(--ink)}
+
+  /* ---------- 토스트 알림 ---------- */
+  #toast{
+    position:fixed; bottom:84px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:rgba(15, 23, 42, 0.92); color:#fff;
+    padding:12px 24px; border-radius:30px;
+    font-family:'Pretendard', sans-serif;
+    font-size:0.9rem; opacity:0; transition:all .3s cubic-bezier(.4, 0, .2, 1);
+    pointer-events:none; z-index:1000; white-space:nowrap;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+  }
+  #toast.show{
+    transform:translateX(-50%) translateY(0); opacity:1;
+  }
+
+  /* ---------- A4 양식 & 모바일 반응형 자동 전환 + 수동 뷰 전환 지원 ---------- */
+  body[data-view="mobile"] #book{
+    zoom:1 !important;
+  }
+  body[data-view="mobile"] .page{
+    width:min(100% - 24px, 680px);
+    min-height:auto;
+    margin:0 auto 20px;
+    padding:28px 22px 22px;
+    border-radius:10px;
+  }
+  body[data-view="mobile"] .runhead{
+    flex-wrap:wrap;
+    gap:4px 10px;
+    font-size:11.5px;
+  }
+  body[data-view="mobile"] .kicker{margin-top:20px; font-size:12px}
+  body[data-view="mobile"] h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+  body[data-view="mobile"] h2.subhead{font-size:15.5px; margin:4px 0 12px}
+  body[data-view="mobile"] figure{
+    margin:14px 0 18px;
+    width:100%;
+    float:none;
+    max-width:none;
+    padding:0;
+    border:none;
+    box-shadow:none;
+    background:transparent;
+  }
+  body[data-view="mobile"] .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+  body[data-view="mobile"] .cut-caption{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:11px;
+  }
+  body[data-view="mobile"] .cut-caption span:last-child{
+    white-space:nowrap;
+  }
+  body[data-view="mobile"] .body p{margin:0 0 18px 0}
+  body[data-view="mobile"] .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+  body[data-view="mobile"] .body p.pull{padding-left:14px; margin:16px 0 18px}
+  body[data-view="mobile"] .zoom{
+    display:none;
+  }
+
+  @media (max-width: 840px){
+    body{padding:0 0 48px}
+    #top-toolbar{
+      height:auto;
+      min-height:54px;
+      padding:8px 12px;
+      margin-bottom:16px;
+      flex-direction:column;
+      align-items:stretch;
+      gap:6px;
+    }
+    .toolbar-left{
+      display:flex;
+      justify-content:center;
+    }
+    .current-section-title{
+      font-size:0.84rem;
+      text-align:center;
+    }
+    .toolbar-right{
+      width:100%;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tool-btn{
+      padding:5px 9px;
+      font-size:0.8rem;
+    }
+    body:not([data-view="a4"]) #book{zoom:1 !important}
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 20px);
+      min-height:auto;
+      margin:0 auto 18px;
+      padding:26px 20px 20px;
+      border-radius:8px;
+    }
+    body:not([data-view="a4"]) .runhead{
+      flex-wrap:wrap;
+      gap:4px 10px;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .kicker{margin-top:20px; font-size:12px}
+    body:not([data-view="a4"]) h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+    body:not([data-view="a4"]) h2.subhead{font-size:15.5px; margin:4px 0 12px}
+    body:not([data-view="a4"]) figure{
+      margin:14px 0 18px;
+      width:100%;
+      float:none;
+      max-width:none;
+      padding:0;
+      border:none;
+      box-shadow:none;
+      background:transparent;
+    }
+    body:not([data-view="a4"]) .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+    body:not([data-view="a4"]) .cut-caption{
+      flex-direction:row;
+      justify-content:space-between;
+      align-items:baseline;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .cut-caption span:last-child{
+      white-space:nowrap;
+    }
+    body:not([data-view="a4"]) .body p{margin:0 0 18px 0}
+    body:not([data-view="a4"]) .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+    body:not([data-view="a4"]) .body p.pull{padding-left:14px; margin:16px 0 18px}
+    body:not([data-view="a4"]) .zoom{display:none}
+  }
+
+  @media (max-width: 480px){
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 12px);
+      padding:22px 16px 18px;
+    }
+    body:not([data-view="a4"]) h1{font-size:20px}
+    body:not([data-view="a4"]) h2.subhead{font-size:14.5px}
+    body:not([data-view="a4"]) figure{margin:12px 0 16px; width:100%; float:none}
+    .tool-btn{padding:5px 8px; font-size:0.76rem}
+    #fontScaleDisplay{min-width:38px; font-size:0.78rem}
+  }
+
+  @media print{
+    @page{size:A4; margin:0}
+    body{background:#fff !important; color:#000 !important; padding:0}
+    #book{zoom:1 !important}
+    #top-toolbar,.zoom,#toast{display:none !important}
+    .page{width:794px !important; min-height:1123px !important; margin:0 !important; padding:44px 60px 28px !important; background:#fff !important; color:#000 !important; box-shadow:none !important; break-after:page}
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 고정 툴바 (우측 상단 글자크기 가-/100%/가+, 반응형 뷰 전환, 음영변화 🌓, 복사, 공유) -->
+<header id="top-toolbar">
+  <div class="toolbar-left">
+    <span class="current-section-title" id="currentSectionTitle">떡과 물, 그리고 속울음을 기다리는 곁 — 『샬롬 닥터』를 추천하며</span>
+  </div>
+  <div class="toolbar-right">
+    <button type="button" class="tool-btn" onclick="changeFontSize(-1)" title="글자 작게">가-</button>
+    <span id="fontScaleDisplay">100%</span>
+    <button type="button" class="tool-btn" onclick="changeFontSize(1)" title="글자 크게">가+</button>
+    <button type="button" class="tool-btn" id="viewModeBtn" onclick="toggleViewMode()" title="A4 지면 / 모바일 반응형 뷰 전환">📱 모바일뷰</button>
+    <button type="button" class="tool-btn" onclick="toggleTheme()" title="다크/라이트 음영 전환">🌓</button>
+    <button type="button" class="tool-btn" onclick="copySermon()" title="본문 복사">📋 복사</button>
+    <button type="button" class="tool-btn" onclick="shareSermon()" title="공유하기">🔗 공유</button>
+  </div>
+</header>
+
+<main id="book">
+<article class="page">
+  <header class="runhead"><b>떡과 물, 그리고 속울음을 기다리는 곁 — 『샬롬 닥터』를 추천하며</b><span>01 · &quot;2026-11-29&quot;</span></header>
+  <p class="kicker">말씀과 묵상 · 에세이</p>
+  <h1 id="doc-title">떡과 물, 그리고 속울음을 기다리는 곁 — 『샬롬 닥터』를 추천하며</h1>
+  <h2 class="subhead"><span class="subhead-num">Ⅰ.</span>지친 사람 곁에 무엇을 먼저 내어놓을까요</h2>
+
+  <figure>
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="로뎀나무 그늘 아래 기대어 쉰 엘리야와 떡과 물, 천일기도의 빛을 받아 은혜를 건네는 연속 장면"><defs><linearGradient id="c1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF5EB"/><stop offset="100%" stop-color="#EFE3CE"/></linearGradient><linearGradient id="c1-ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8B85F" stop-opacity="0.42"/><stop offset="100%" stop-color="#E8B85F" stop-opacity="0.03"/></linearGradient></defs><rect width="674" height="160" fill="url(#c1-bg)"/><path d="M20,132 Q160,126 320,132 T654,132 L654,160 L20,160 Z" fill="#E6D6BC" opacity="0.45"/><line x1="20" y1="132" x2="654" y2="132" stroke="#A98F6A" stroke-width="1.5"/><path d="M62,132 C62,102 68,78 86,62 C104,48 134,46 158,56" fill="none" stroke="#6D5338" stroke-width="5.5" stroke-linecap="round"/><path d="M86,62 C70,48 48,50 40,62 C56,62 74,66 86,62 Z" fill="#7D9468"/><path d="M106,52 C118,38 144,38 160,50 C142,56 122,56 106,52 Z" fill="#8FA677"/><path d="M128,56 C146,50 168,58 176,72 C156,68 142,64 128,56 Z" fill="#758C60"/><path d="M74,132 L134,132 L126,118 C116,114 102,115 92,120 L74,132 Z" fill="#4D5F6E"/><circle cx="86" cy="113" r="7.5" fill="#E5C29F"/><rect x="88" y="116" width="7" height="7" rx="2" fill="#E5C29F"/><path d="M80,111 C83,105 91,105 93,112" fill="none" stroke="#3A322C" stroke-width="2.2"/><ellipse cx="156" cy="129" rx="16" ry="3" fill="#C49A6C"/><ellipse cx="156" cy="124" rx="11" ry="4.5" fill="#D99B52"/><path d="M182,132 L182,114 L186,108 L192,108 L196,114 L196,132 Z" fill="#89B3C4" stroke="#567C8C" stroke-width="1.2"/><polygon points="328,16 262,132 394,132" fill="url(#c1-ray)"/><circle cx="328" cy="26" r="9" fill="#E4A942" opacity="0.85"/><path d="M294,132 Q328,116 364,132 Z" fill="#C7A97F"/><path d="M328,124 L328,96" stroke="#5D7A49" stroke-width="2.2" stroke-linecap="round"/><path d="M328,112 C315,108 310,98 318,94 C324,98 328,104 328,112 Z" fill="#7E9D62"/><path d="M328,106 C341,102 346,92 338,88 C332,92 328,98 328,106 Z" fill="#8FAD72"/><line x1="464" y1="132" x2="467" y2="110" stroke="#5C4934" stroke-width="4" stroke-linecap="round"/><line x1="476" y1="132" x2="473" y2="110" stroke="#5C4934" stroke-width="4" stroke-linecap="round"/><path d="M459,112 L481,112 L478,86 L462,86 Z" fill="#8E4B3E"/><rect x="466" y="79" width="8" height="8" fill="#E5C29F"/><circle cx="470" cy="73" r="7.5" fill="#E5C29F"/><path d="M478,94 L506,99" stroke="#E5C29F" stroke-width="3.2" stroke-linecap="round"/><rect x="498" y="96" width="24" height="3" rx="1" fill="#B88B5A"/><ellipse cx="510" cy="93" rx="8" ry="3.5" fill="#D99B52"/><line x1="558" y1="132" x2="561" y2="110" stroke="#4A5C6A" stroke-width="4" stroke-linecap="round"/><line x1="570" y1="132" x2="567" y2="110" stroke="#4A5C6A" stroke-width="4" stroke-linecap="round"/><path d="M553,112 L575,112 L572,86 L556,86 Z" fill="#5C7587"/><rect x="560" y="79" width="8" height="8" fill="#E5C29F"/><circle cx="564" cy="73" r="7.5" fill="#E5C29F"/><path d="M556,95 L520,98" stroke="#E5C29F" stroke-width="3.2" stroke-linecap="round"/><text x="122" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#5C4934" text-anchor="middle">로뎀나무 아래 쉼</text><text x="328" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#7D4B26" text-anchor="middle">천일기도 · 흙과 생기</text><text x="518" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#8B3A2B" text-anchor="middle">받은 돌봄을 건네는 삶</text></svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 로뎀나무 아래 떡과 물, 그리고 천일기도의 빛</span><span>이야기를 끝까지 들어 주는 일이 하나님의 돌봄</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">힘겨워하는 사람 앞에 설 때면, 우리 손에 무엇이 먼저 들려 있어야 할까요? 허예별 강도사의 『샬롬 닥터』를 읽으며 로뎀나무 아래 누운 엘리야를 오래 생각했습니다. 하나님은 지친 그에게 훈계 대신 숯불에 구운 떡과 한 병의 물을 먼저 주셨습니다. 엘리야가 먹고 다시 잠들도록 넉넉한 쉼도 허락하셨지요. 몸을 추스른 뒤에야 두려움과 외로움을 털어놓을 자리를 열어 주셨습니다. 한 끼의 음식과 잠, 그리고 <mark class="hl"><strong>이야기를 끝까지 들어 주는 일이 하나님의 돌봄</strong></mark>임을 깨달았습니다.</p>
+    <p class="essay-p">이 책이 돌봄의 순서를 진실하게 짚어 낸 데는 분명한 이유가 있습니다. 엘하쉠에서 저는 회장으로, 허 강도사는 총무로 함께 섬기고 있습니다. 동역자의 책을 펼치자 먼저 그가 받은 돌봄의 기억이 눈에 들어왔습니다. 저자는 암 투병 중 자신을 위해 천일 동안 기도해 준 해운대 신일교회 성도들을 감사의 글에서 기억합니다. <mark class="hl"><strong>먼저 큰 돌봄을 받아 본 사람이기에 지친 이에게 무엇이 먼저 필요한지 알았던 것이리라 생각합니다.</strong></mark></p>
+    <p class="pull essay-p">책은 창세기의 흙과 생기에서 출발합니다. 하나님이 지으신 한 사람의 몸과 마음과 영혼, 그리고 그가 살아가는 관계를 함께 살핍니다. 그 이야기에서 저는 이 책이 전하는 ‘세상에 선물이 되는 삶’의 뜻을 읽었습니다. <mark class="hl"><strong>받은 돌봄을 기억하고 그 은혜를 곁에 있는 사람에게 건네는 삶</strong></mark>입니다.</p>
+  </div>
+
+  <footer class="foot"><span>001</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+
+<article class="page">
+  <header class="runhead"><b>떡과 물, 그리고 속울음을 기다리는 곁 — 『샬롬 닥터』를 추천하며</b><span>02 / 03</span></header>
+  <h2 class="subhead" style="margin-top:18px"><span class="subhead-num">Ⅱ.</span>밥 한 끼의 돌봄에서 속울음을 기다리는 자리로</h2>
+
+  <figure style="margin-top:26px">
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="따뜻한 밥 한 끼를 나누는 두 사람과 욥의 곁을 지키며 책을 덮어 둔 채 고개 끄덕여 기다리는 자리"><defs><linearGradient id="c2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF7F1"/><stop offset="100%" stop-color="#EDE5D5"/></linearGradient><radialGradient id="c2-warm" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E9A84B" stop-opacity="0.28"/><stop offset="100%" stop-color="#E9A84B" stop-opacity="0"/></radialGradient></defs><rect width="674" height="160" fill="url(#c2-bg)"/><line x1="20" y1="132" x2="654" y2="132" stroke="#A99478" stroke-width="1.5"/><line x1="74" y1="132" x2="74" y2="108" stroke="#6D5A48" stroke-width="3.5"/><rect x="68" y="105" width="24" height="4" rx="1" fill="#6D5A48"/><path d="M72,105 L90,105 L88,80 L74,80 Z" fill="#5C7587"/><rect x="77" y="73" width="7" height="8" fill="#DFBA96"/><circle cx="81" cy="67" r="7" fill="#DFBA96"/><path d="M88,88 L116,100" stroke="#DFBA96" stroke-width="3" stroke-linecap="round"/><rect x="108" y="100" width="96" height="5" rx="2" fill="#8D6642"/><line x1="118" y1="105" x2="118" y2="132" stroke="#8D6642" stroke-width="4"/><line x1="194" y1="105" x2="194" y2="132" stroke="#8D6642" stroke-width="4"/><path d="M124,90 L152,90 C150,98 145,100 138,100 C131,100 126,98 124,90 Z" fill="#FFFFFF" stroke="#7E6C5A" stroke-width="1.2"/><path d="M126,90 C130,84 146,84 150,90 Z" fill="#F5EFE2"/><path d="M162,92 L188,92 C186,98 181,100 175,100 C169,100 164,98 162,92 Z" fill="#D68C45" stroke="#8D5524" stroke-width="1.2"/><path d="M134,80 C131,74 137,69 134,63" fill="none" stroke="#C98E5B" stroke-width="1.5" stroke-linecap="round"/><path d="M144,80 C141,73 147,68 144,62" fill="none" stroke="#C98E5B" stroke-width="1.5" stroke-linecap="round"/><line x1="238" y1="132" x2="238" y2="108" stroke="#6D5A48" stroke-width="3.5"/><rect x="220" y="105" width="24" height="4" rx="1" fill="#6D5A48"/><path d="M222,105 L240,105 L238,80 L224,80 Z" fill="#8E4B3E"/><rect x="227" y="73" width="7" height="8" fill="#DFBA96"/><circle cx="231" cy="67" r="7" fill="#DFBA96"/><path d="M224,88 L196,100" stroke="#DFBA96" stroke-width="3" stroke-linecap="round"/><circle cx="384" cy="88" r="62" fill="url(#c2-warm)"/><path d="M316,132 L354,132 C352,111 344,100 335,100 C325,100 317,111 316,132 Z" fill="#5C6D70"/><rect x="331" y="93" width="8" height="8" fill="#DFBA96"/><circle cx="336" cy="88" r="7.5" fill="#DFBA96"/><path d="M380,132 L418,132 C416,111 408,100 399,100 C389,100 381,111 380,132 Z" fill="#8E4B3E"/><rect x="395" y="93" width="8" height="8" fill="#DFBA96"/><circle cx="398" cy="87" r="7.5" fill="#DFBA96"/><path d="M384,110 C370,108 358,109 350,113" fill="none" stroke="#DFBA96" stroke-width="3.5" stroke-linecap="round"/><rect x="508" y="116" width="46" height="4" rx="1" fill="#8D6642"/><line x1="515" y1="120" x2="515" y2="132" stroke="#8D6642" stroke-width="3.5"/><line x1="547" y1="120" x2="547" y2="132" stroke="#8D6642" stroke-width="3.5"/><rect x="517" y="109" width="28" height="7" rx="1" fill="#5B4636"/><line x1="519" y1="112.5" x2="543" y2="112.5" stroke="#EADBC4" stroke-width="1.5"/><path d="M568,132 L606,132 C604,113 597,102 587,102 C577,102 569,113 568,132 Z" fill="#4D5F6E"/><rect x="582" y="95" width="7" height="8" fill="#DFBA96"/><circle cx="584" cy="89" r="7.5" fill="#DFBA96"/><path d="M574,114 L562,120" stroke="#DFBA96" stroke-width="3" stroke-linecap="round"/><text x="156" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#6D4E32" text-anchor="middle">일터의 따뜻한 밥 한 끼</text><text x="367" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#5C3B31" text-anchor="middle">아무 말 없이 지키는 곁</text><text x="557" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#465866" text-anchor="middle">조언을 삼키고 기다리는 자리</text></svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 밥 한 끼의 섬김, 속울음을 기다리는 자리</span><span>곁에 남아 상대가 말할 수 있을 때까지 기다리는 일</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">이 책에서 기도와 일은 하루의 흐름 속에서 서로를 살립니다. 창조 세계의 아름다움 앞에서 경외를 배우고, 기도 가운데 하나님과 교제하지요. 삶의 자리에서는 각자 받은 재능으로 이웃을 섬깁니다. 서로 다른 지체가 한 몸을 이루듯 한 사람의 강점이 다른 사람의 부족한 곳을 채웁니다. 땀 흘려 얻은 몫으로 취업 준비로 지친 후배에게 밥 한 끼를 대접하는 책 속의 예가 참 반가웠습니다. 돌봄을 특별한 자리로만 미루기 쉬운 마음을 돌아보게 되었습니다. <mark class="hl"><strong>우리가 매일 하는 일에도 누군가를 돌볼 기회가 있다</strong></mark>는 사실을 깨달았기 때문입니다.</p>
+    <span class="break"></span>
+    <p class="essay-p">하지만 따뜻한 밥 한 끼를 건네고도 말로 다 풀리지 않는 아픔이 우리 곁에는 있습니다. 욥의 곁에서 일주일 동안 함께 울어 주었던 친구들의 이야기가 돌봄의 다른 모습을 비춥니다. 아무 말 없이 곁을 지키며 함께 울어 준 시간은 무너진 욥을 버티게 해 주었습니다. 그러나 그들이 욥의 고통에 이유를 붙이기 시작했을 때 이야기가 달라집니다. 위로하러 온 사람들의 말은 도리어 날카로운 상처가 되고 말았습니다. <mark class="hl"><strong>저자가 귀 기울이라고 권하는 ‘속울음’은 말로 다</strong></mark> 표현하기 어려운 아픔입니다.</p>
+    <p class="essay-p">이 대목을 읽으며 제 얼굴이 살짝 뜨거워졌습니다. 저 역시 누군가 힘든 일을 꺼낼 때면 돕고 싶은 조급함에 속이 먼저 분주해지곤 했습니다. 상대의 이야기가 끝나기도 전에 옳은 답과 성경 구절부터 찾고 있지는 않았는지 돌아보았지요. 얼른 건네고 싶던 조언을 잠시 삼키고 고개를 끄덕이기가 생각만큼 쉽지 않습니다. <mark class="hl"><strong>곁에 남아 상대가 말할 수 있을 때까지 기다리는 일</strong></mark>에도 사랑이 필요함을 다시 배웁니다.</p>
+  </div>
+
+  <footer class="foot"><span>002</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+
+<article class="page">
+  <header class="runhead"><b>떡과 물, 그리고 속울음을 기다리는 곁 — 『샬롬 닥터』를 추천하며</b><span>03 / 03</span></header>
+  <h2 class="subhead" style="margin-top:18px"><span class="subhead-num">Ⅲ.</span>작은 샬롬습관으로 함께 내딛는 다음 한 걸음</h2>
+
+  <figure style="margin-top:26px">
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="책상 위 감사 일기와 안부 전화, 허리 숙여 쓰레기 줍기, 오솔길을 나란히 걷는 두 사람"><defs><linearGradient id="c3-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5F7F2"/><stop offset="100%" stop-color="#E4ECE0"/></linearGradient><radialGradient id="c3-sun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#F2C56D" stop-opacity="0.46"/><stop offset="100%" stop-color="#F2C56D" stop-opacity="0"/></radialGradient></defs><rect width="674" height="160" fill="url(#c3-bg)"/><path d="M20,132 Q340,127 654,132 L654,160 L20,160 Z" fill="#D9E3D1" opacity="0.5"/><path d="M442,132 Q540,126 638,132 L638,137 Q540,132 442,137 Z" fill="#C9B38C" opacity="0.75"/><line x1="20" y1="132" x2="654" y2="132" stroke="#7F9677" stroke-width="1.6"/><rect x="48" y="100" width="136" height="6" rx="2" fill="#8E6E4E"/><line x1="60" y1="106" x2="60" y2="132" stroke="#8E6E4E" stroke-width="4"/><line x1="172" y1="106" x2="172" y2="132" stroke="#8E6E4E" stroke-width="4"/><polygon points="64,100 94,100 98,88 68,88" fill="#FFFFFF" stroke="#6B7E62" stroke-width="1.2"/><polygon points="98,100 128,100 124,88 94,88" fill="#FAF8F2" stroke="#6B7E62" stroke-width="1.2"/><line x1="112" y1="96" x2="126" y2="82" stroke="#9B4631" stroke-width="2" stroke-linecap="round"/><polygon points="140,100 168,100 163,89 145,89" fill="#567360"/><rect x="147" y="84" width="3" height="6" fill="#3D5646"/><rect x="158" y="84" width="3" height="6" fill="#3D5646"/><circle cx="154" cy="95" r="2.8" fill="#FAF8F2"/><path d="M140,86 C146,81 162,81 168,86" fill="none" stroke="#3D5646" stroke-width="3.5" stroke-linecap="round"/><line x1="274" y1="132" x2="282" y2="110" stroke="#4A5D4E" stroke-width="4.5" stroke-linecap="round"/><line x1="294" y1="132" x2="288" y2="110" stroke="#4A5D4E" stroke-width="4.5" stroke-linecap="round"/><path d="M278,110 L292,110 L312,96 L296,90 L280,98 Z" fill="#6B8C68"/><rect x="302" y="87" width="7" height="7" fill="#E2BE9C"/><circle cx="312" cy="83" r="7" fill="#E2BE9C"/><path d="M304,96 L320,114" stroke="#E2BE9C" stroke-width="3.2" stroke-linecap="round"/><line x1="320" y1="114" x2="338" y2="129" stroke="#738276" stroke-width="2" stroke-linecap="round"/><circle cx="342" cy="130" r="3" fill="#B87D55"/><path d="M364,132 L364,118 M364,124 C359,119 356,117 359,114" fill="none" stroke="#6D915E" stroke-width="2"/><circle cx="538" cy="54" r="38" fill="url(#c3-sun)"/><circle cx="538" cy="48" r="11" fill="#E8AE47" opacity="0.85"/><line x1="492" y1="132" x2="504" y2="108" stroke="#3F4F5A" stroke-width="4.5" stroke-linecap="round"/><line x1="516" y1="132" x2="506" y2="108" stroke="#3F4F5A" stroke-width="4.5" stroke-linecap="round"/><path d="M497,108 L513,108 L515,82 L499,82 Z" fill="#5C7587"/><rect x="504" y="75" width="7" height="8" fill="#E2BE9C"/><circle cx="509" cy="69" r="7.5" fill="#E2BE9C"/><path d="M512,86 L523,95" stroke="#5C7587" stroke-width="5" stroke-linecap="round"/><path d="M523,95 L533,98" stroke="#E2BE9C" stroke-width="2.8" stroke-linecap="round"/><line x1="554" y1="132" x2="565" y2="109" stroke="#6E473B" stroke-width="4.5" stroke-linecap="round"/><line x1="576" y1="132" x2="567" y2="109" stroke="#6E473B" stroke-width="4.5" stroke-linecap="round"/><path d="M559,109 L575,109 L576,84 L560,84 Z" fill="#9E513F"/><rect x="565" y="77" width="7" height="8" fill="#E2BE9C"/><circle cx="570" cy="71" r="7" fill="#E2BE9C"/><path d="M562,88 L548,95" stroke="#9E513F" stroke-width="5" stroke-linecap="round"/><path d="M548,95 L537,98" stroke="#E2BE9C" stroke-width="2.8" stroke-linecap="round"/><circle cx="535" cy="98" r="2.8" fill="#E2BE9C"/><text x="116" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#4E6146" text-anchor="middle">감사 일기 · 안부</text><text x="316" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#425D45" text-anchor="middle">거리의 작은 실천</text><text x="538" y="149" font-family="sans-serif" font-size="10.5" font-weight="600" fill="#7B4A2D" text-anchor="middle">함께 내딛는 다음 한 걸음</text></svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 일상의 샬롬습관, 함께 걷는 다음 한 걸음</span><span>함께 울고 함께 웃고 천천히, 함께 걷는다</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">마지막 <mark class="hl"><strong>‘샬롬을 위한 영감 산책’</strong></mark>에 이르면 저자의 소박한 일상이 눈앞에 그려집니다. 감사 일기를 쓰고, 거리로 나가 쓰레기를 줍고, 부모님께 안부를 여쭙는 모습입니다. 이 몇 가지 습관은 누구에게나 강요할 규칙이나 아픔을 단번에 낫게 하는 처방은 아닙니다. 각자의 형편과 보폭에 맞게 오늘부터 조용히 시작해 볼 수 있는 일상의 연습입니다. <mark class="hl"><strong>그래서인지 책에서 만나는 ‘샬롬습관’이라는 말이 참 친근하게 와닿았습니다.</strong></mark></p>
+    <p class="essay-p">책에서 저자는 이런 일상의 걸음을 10년 넘게 이어 왔다고 고백합니다. 그 고백을 따라가다 보니 하루의 태도가 사람을 대하는 말과 손길을 빚어 간다는 점이 선명해집니다. <mark class="hl"><strong>하나님 앞에 홀로 머물며 얻은 평안이 말과 손길에 배어들 때</strong></mark>가 있습니다. 그럴 때면 성급히 다그치던 말투가 늦춰지고, 무심코 지나치던 이웃의 어깨가 눈에 들어옵니다. 그렇게 곁을 향하는 작은 습관이 공동체와 이웃을 살피는 힘이 됩니다.</p>
+    <p class="essay-p">돌봄을 맡은 목회자와 교회 리더들께 이 책을 추천합니다. 가족이나 이웃의 아픔 앞에서 무엇을 할 수 있을지 고민하는 분들께도 따뜻한 길잡이가 될 것입니다. 책 앞머리에 적힌 “함께 울고 함께 웃고 천천히, 함께 걷는다.”라는 문장이 오래 남습니다. 책을 덮은 뒤 우리 곁의 한 사람에게 먼저 다가가 보시길 권합니다. 그가 <mark class="hl"><strong>내딛는 다음 한 걸음을 함께할 수 있기를</strong></mark> 진심으로 바랍니다.</p>
+  </div>
+  <section class="address">
+    <p class="essay-p"><mark class="hl"><strong>엘하쉠 회장 박기성</strong></mark></p>
+  </section>
+
+  <footer class="foot"><span>003</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+</main>
+
+<div class="zoom" role="group" aria-label="지면 확대·축소">
+  <button type="button" id="zout" aria-label="축소">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg>
+  </button>
+  <output id="zval">100%</output>
+  <button type="button" id="zin" aria-label="확대">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg>
+  </button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const fontSizes = [14, 16, 18, 20, 22, 24.3, 26];
+  const defaultFontSize = 18;
+  let currentFontSize = 18;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function applyFontSize(size) {
+    currentFontSize = size;
+    document.documentElement.style.setProperty('--body-size', size + 'px');
+    document.documentElement.style.setProperty('--pull-size', size + 'px');
+    document.documentElement.style.setProperty('--addr-size', size + 'px');
+    const percent = Math.round((size / defaultFontSize) * 100) + '%';
+    document.getElementById('fontScaleDisplay').textContent = percent;
+    try {
+      localStorage.setItem('ait_html_font_size', size);
+    } catch(e) {}
+  }
+
+  function changeFontSize(delta) {
+    let idx = fontSizes.indexOf(currentFontSize);
+    if (idx === -1) idx = fontSizes.indexOf(defaultFontSize);
+    let nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < fontSizes.length) {
+      applyFontSize(fontSizes[nextIdx]);
+      showToast(`글자 크기 ${fontSizes[nextIdx]}px (${Math.round((fontSizes[nextIdx]/defaultFontSize)*100)}%)`);
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('ait_html_theme', next);
+    } catch(e) {}
+    showToast(next === 'dark' ? '다크 모드가 적용되었습니다.' : '라이트 모드가 적용되었습니다.');
+  }
+
+  function updateViewModeButton(mode) {
+    const btn = document.getElementById('viewModeBtn');
+    if (!btn) return;
+    if (mode === 'mobile') {
+      btn.textContent = '📄 A4뷰';
+      btn.title = 'A4 1단 지면 양식으로 보기';
+    } else {
+      btn.textContent = '📱 모바일뷰';
+      btn.title = '모바일 반응형 양식으로 보기';
+    }
+  }
+
+  function applyViewMode(mode, notify) {
+    document.body.setAttribute('data-view', mode);
+    updateViewModeButton(mode);
+    try {
+      localStorage.setItem('ait_html_view_mode', mode);
+    } catch(e) {}
+    if (notify) {
+      showToast(mode === 'mobile' ? '모바일 반응형 뷰가 적용되었습니다.' : 'A4 1단 지면 뷰가 적용되었습니다.');
+    }
+  }
+
+  function toggleViewMode() {
+    const current = document.body.getAttribute('data-view') || (window.innerWidth <= 840 ? 'mobile' : 'a4');
+    const next = current === 'mobile' ? 'a4' : 'mobile';
+    applyViewMode(next, true);
+  }
+
+  function sermonText() {
+    const title = document.getElementById('doc-title').innerText.trim();
+    const paragraphs = Array.from(document.querySelectorAll('.essay-p'))
+      .map(p => p.innerText.trim());
+    return `[${title}]\n\n${paragraphs.join('\n\n')}`;
+  }
+
+  async function copySermon() {
+    try {
+      await navigator.clipboard.writeText(sermonText());
+      showToast('본문 텍스트가 클립보드에 복사되었습니다.');
+    } catch (err) {
+      showToast('복사 기능을 지원하지 않습니다.');
+    }
+  }
+
+  async function shareSermon() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          url: window.location.href
+        });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('페이지 링크가 복사되었습니다.');
+    } catch (e) {
+      showToast('공유 기능을 지원하지 않는 환경입니다.');
+    }
+  }
+
+  (function(){
+    var book = document.getElementById('book');
+    var out = document.getElementById('zval');
+    var steps = [0.36, 0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5];
+    var i = 5;
+    function apply(){
+      book.style.zoom = steps[i];
+      out.textContent = Math.round(steps[i]*100) + '%';
+    }
+    document.getElementById('zout').addEventListener('click', function(){
+      if(i>0){ i--; apply(); }
+    });
+    document.getElementById('zin').addEventListener('click', function(){
+      if(i<steps.length-1){ i++; apply(); }
+    });
+  })();
+
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const savedTheme = localStorage.getItem('ait_html_theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      const savedSize = localStorage.getItem('ait_html_font_size');
+      if (savedSize && fontSizes.includes(Number(savedSize))) {
+        applyFontSize(Number(savedSize));
+      }
+    } catch(e) {}
+    updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+  });
+
+  window.addEventListener('resize', function() {
+    if (!document.body.getAttribute('data-view')) {
+      updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+    }
+  });
+</script>
+</body>
+</html>
