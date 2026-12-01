@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1329">
+<title>앉아 사는 삶이 흔들릴 때 곁을 지키는 소리 (미가 1:8-16) — 1단 지면</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  @import url('https://cdn.jsdelivr.net/font-kopub/1.0/KoPubBatang.css');
+
+  :root{
+    --ink:#24302c;
+    --ink-2:#24302c;
+    --mute:#64748b;
+    --rule:#d8d0c6;
+    --rust:#9a4a2e;
+    --accent:#2563eb;
+    --paper:#fffdf8;
+    --desk:#e8e4de;
+    --toolbar-bg:rgba(255, 253, 248, 0.95);
+    --btn-bg:#f8fafc;
+    --body-size:18px;
+    --pull-size:18px;
+    --addr-size:18px;
+  }
+
+  [data-theme="dark"]{
+    --ink:#f1f5f9;
+    --ink-2:#f1f5f9;
+    --mute:#94a3b8;
+    --rule:#233554;
+    --rust:#60a5fa;
+    --accent:#3b82f6;
+    --paper:#152238;
+    --desk:#0b1329;
+    --toolbar-bg:rgba(21, 34, 56, 0.95);
+    --btn-bg:#0b1329;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background-color:var(--desk);
+    color:var(--ink);
+    font-family:'KoPub Batang', 'KoPubWorldBatang', serif;
+    line-height:1.8;
+    word-break:keep-all;
+    padding:0 0 110px;
+    transition:background-color .2s, color .2s;
+  }
+
+  /* ---------- 상단 고정 툴바 (우측 상단 글자크기 · 음영변화 · 복사 · 공유) ---------- */
+  #top-toolbar{
+    position:sticky;
+    top:0;
+    height:60px;
+    background:var(--toolbar-bg);
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    z-index:50;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    margin-bottom:32px;
+    transition:background-color .2s, border-color .2s;
+  }
+  .toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    overflow:hidden;
+  }
+  .current-section-title{
+    font-family:'Pretendard', sans-serif;
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .tool-btn{
+    background:var(--btn-bg);
+    border:1px solid var(--rule);
+    color:var(--ink);
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:0.85rem;
+    font-family:'Pretendard', sans-serif;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    transition:all .2s;
+  }
+  .tool-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  .tool-btn:active{
+    transform:scale(.96);
+  }
+  #fontScaleDisplay{
+    font-size:0.85rem;
+    font-family:'Pretendard', sans-serif;
+    font-weight:600;
+    min-width:44px;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  /* ---------- page (A4, 794×1123) ---------- */
+  .page{
+    width:794px; min-height:1123px;
+    margin:0 auto 40px;
+    background:var(--paper);
+    box-shadow:0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.14);
+    padding:44px 60px 28px;
+    display:flex; flex-direction:column;
+    transition:background-color .2s, color .2s, box-shadow .2s;
+  }
+  .runhead{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+    padding-bottom:10px; border-bottom:1px solid var(--ink);
+    font-size:12px; letter-spacing:.08em;
+  }
+  .runhead b{font-weight:700}
+  .runhead span{color:var(--mute); white-space:nowrap}
+
+  .kicker{
+    margin:32px 0 0;
+    font-size:13px; font-weight:500;
+    letter-spacing:1px; color:var(--rust);
+  }
+  h1{
+    margin:12px 0 16px;
+    font-size:26px; line-height:1.4; font-weight:700; letter-spacing:-0.5px;
+    color:var(--ink);
+    word-break:keep-all;
+  }
+
+  /* ---------- 중간제목 (3개 내외 · 좌측 포인트 보더) ---------- */
+  h2.subhead{
+    margin:6px 0 14px;
+    padding:3px 0 3px 11px;
+    border-left:3.5px solid var(--rust);
+    font-family:'Pretendard', 'KoPub Batang', sans-serif;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:700;
+    letter-spacing:-0.3px;
+    color:var(--rust);
+    word-break:keep-all;
+  }
+  h2.subhead .subhead-num{
+    font-family:'KoPub Batang', serif;
+    font-weight:700;
+    margin-right:5px;
+    opacity:0.92;
+  }
+
+  /* ---------- figure (페이지 상단 전폭 컷 일러스트) ---------- */
+  figure{
+    margin:18px 0 26px;
+    width:100%;
+  }
+  .photo{
+    position:relative;
+    height:160px;
+    overflow:hidden;
+    background:#1a222d;
+    border-radius:2px;
+  }
+  .photo svg{display:block; width:100%; height:100%}
+  .photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:center;}
+  .cut-caption{
+    margin-top:6px;
+    font-family:'Pretendard', sans-serif;
+    font-size:11.5px;
+    color:var(--mute);
+    letter-spacing:.02em;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .cut-caption span:first-child{
+    font-weight:600;
+    color:var(--ink);
+  }
+  .cut-caption span:last-child{
+    font-style:italic;
+    opacity:0.88;
+    white-space:nowrap;
+  }
+
+  .night{
+    background:
+      radial-gradient(1.4px 1.4px at 12% 22%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 22% 58%, #f6e7b8 60%, transparent),
+      radial-gradient(1.6px 1.6px at 31% 14%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 41% 70%, #fff 60%, transparent),
+      radial-gradient(1.2px 1.2px at 48% 35%, #f6e7b8 60%, transparent),
+      radial-gradient(1px 1px at 57% 12%, #fff 60%, transparent),
+      radial-gradient(1.4px 1.4px at 82% 62%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 90% 20%, #f6e7b8 60%, transparent),
+      radial-gradient(1.2px 1.2px at 94% 78%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 6% 80%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 66% 84%, #f6e7b8 60%, transparent),
+      radial-gradient(120% 90% at 70% 10%, #2c3a63 0%, #141b30 70%);
+  }
+  .night::before,.night::after{content:""; position:absolute; background:rgba(255,255,255,.10)}
+  .night::before{left:50%; top:0; bottom:0; width:6px; transform:translateX(-50%)}
+  .night::after{left:0; right:0; top:50%; height:6px}
+  .moon{
+    position:absolute; left:68%; top:18%;
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(90deg, transparent 50%, #f3d27c 50%);
+    filter:drop-shadow(0 0 12px rgba(243,210,124,.45));
+  }
+
+  /* ---------- body (AI-HTML 서체·굵기·크기·행간 + 핵심 구절 형광·볼드 강조) ---------- */
+  .body{
+    display:block;
+    font-size:var(--body-size);
+    transition:font-size .2s ease;
+  }
+  .body::after{
+    content:"";
+    display:table;
+    clear:both;
+  }
+  .body p{
+    margin:0 0 24px 0;
+  }
+  .body p.dc::first-letter{
+    float:left; margin:4px 12px 0 0;
+    font-size:52px; line-height:.9; font-weight:700; color:var(--rust);
+  }
+  .body p.pull{
+    margin:20px 0 24px; padding:4px 0 4px 20px;
+    border-left:3px solid var(--rust);
+    font-size:var(--pull-size); line-height:1.8; font-weight:400; color:var(--ink);
+  }
+  .break{display:block; width:36px; height:1px; margin:20px auto 26px; background:var(--rust)}
+
+  /* 핵심 구절 형광펜 + 볼드체 강조 (은은한 웜 골드 톤) */
+  mark.hl, .hl{
+    background:linear-gradient(to top, rgba(250, 204, 21, 0.24) 46%, transparent 46%);
+    color:var(--ink);
+    font-weight:700;
+    padding:0 2px;
+    border-radius:2px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  strong.kw, .kw, .body strong, .address strong{
+    font-weight:700;
+    color:var(--ink);
+  }
+  [data-theme="dark"] mark.hl, [data-theme="dark"] .hl{
+    background:linear-gradient(to top, rgba(234, 179, 8, 0.22) 46%, transparent 46%);
+    color:#fef3c7;
+    font-weight:700;
+  }
+
+  /* 결미 단락 */
+  .address{
+    margin:12px 0 6px; padding:22px 0 2px;
+    border-top:1px solid var(--ink);
+    font-size:var(--addr-size);
+    transition:font-size .2s ease;
+  }
+  .address p{
+    margin:0 0 24px 0;
+    font-weight:400;
+  }
+
+  .foot{
+    margin-top:auto; padding-top:12px;
+    border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between;
+    font-size:12px; color:var(--mute); letter-spacing:.04em;
+  }
+
+  /* ---------- zoom control ---------- */
+  .zoom{
+    position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:4px;
+    padding:6px 10px; border-radius:999px;
+    background:var(--paper); border:1px solid var(--rule);
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+    font-family:'Pretendard', sans-serif;
+    z-index:10;
+  }
+  .zoom button{
+    width:40px; height:40px; border:0; border-radius:50%; background:transparent;
+    color:var(--mute); cursor:pointer; display:grid; place-items:center;
+  }
+  .zoom button:hover{background:var(--btn-bg); color:var(--ink)}
+  .zoom output{min-width:56px; text-align:center; font-size:13.5px; font-weight:600; color:var(--ink)}
+
+  /* ---------- 토스트 알림 ---------- */
+  #toast{
+    position:fixed; bottom:84px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:rgba(15, 23, 42, 0.92); color:#fff;
+    padding:12px 24px; border-radius:30px;
+    font-family:'Pretendard', sans-serif;
+    font-size:0.9rem; opacity:0; transition:all .3s cubic-bezier(.4, 0, .2, 1);
+    pointer-events:none; z-index:1000; white-space:nowrap;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+  }
+  #toast.show{
+    transform:translateX(-50%) translateY(0); opacity:1;
+  }
+
+  /* ---------- A4 양식 & 모바일 반응형 자동 전환 + 수동 뷰 전환 지원 ---------- */
+  body[data-view="mobile"] #book{
+    zoom:1 !important;
+  }
+  body[data-view="mobile"] .page{
+    width:min(100% - 24px, 680px);
+    min-height:auto;
+    margin:0 auto 20px;
+    padding:28px 22px 22px;
+    border-radius:10px;
+  }
+  body[data-view="mobile"] .runhead{
+    flex-wrap:wrap;
+    gap:4px 10px;
+    font-size:11.5px;
+  }
+  body[data-view="mobile"] .kicker{margin-top:20px; font-size:12px}
+  body[data-view="mobile"] h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+  body[data-view="mobile"] h2.subhead{font-size:15.5px; margin:4px 0 12px}
+  body[data-view="mobile"] figure{
+    margin:14px 0 18px;
+    width:100%;
+    float:none;
+    max-width:none;
+    padding:0;
+    border:none;
+    box-shadow:none;
+    background:transparent;
+  }
+  body[data-view="mobile"] .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+  body[data-view="mobile"] .cut-caption{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:11px;
+  }
+  body[data-view="mobile"] .cut-caption span:last-child{
+    white-space:nowrap;
+  }
+  body[data-view="mobile"] .body p{margin:0 0 18px 0}
+  body[data-view="mobile"] .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+  body[data-view="mobile"] .body p.pull{padding-left:14px; margin:16px 0 18px}
+  body[data-view="mobile"] .zoom{
+    display:none;
+  }
+
+  @media (max-width: 840px){
+    body{padding:0 0 48px}
+    #top-toolbar{
+      height:auto;
+      min-height:54px;
+      padding:8px 12px;
+      margin-bottom:16px;
+      flex-direction:column;
+      align-items:stretch;
+      gap:6px;
+    }
+    .toolbar-left{
+      display:flex;
+      justify-content:center;
+    }
+    .current-section-title{
+      font-size:0.84rem;
+      text-align:center;
+    }
+    .toolbar-right{
+      width:100%;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tool-btn{
+      padding:5px 9px;
+      font-size:0.8rem;
+    }
+    body:not([data-view="a4"]) #book{zoom:1 !important}
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 20px);
+      min-height:auto;
+      margin:0 auto 18px;
+      padding:26px 20px 20px;
+      border-radius:8px;
+    }
+    body:not([data-view="a4"]) .runhead{
+      flex-wrap:wrap;
+      gap:4px 10px;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .kicker{margin-top:20px; font-size:12px}
+    body:not([data-view="a4"]) h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+    body:not([data-view="a4"]) h2.subhead{font-size:15.5px; margin:4px 0 12px}
+    body:not([data-view="a4"]) figure{
+      margin:14px 0 18px;
+      width:100%;
+      float:none;
+      max-width:none;
+      padding:0;
+      border:none;
+      box-shadow:none;
+      background:transparent;
+    }
+    body:not([data-view="a4"]) .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+    body:not([data-view="a4"]) .cut-caption{
+      flex-direction:row;
+      justify-content:space-between;
+      align-items:baseline;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .cut-caption span:last-child{
+      white-space:nowrap;
+    }
+    body:not([data-view="a4"]) .body p{margin:0 0 18px 0}
+    body:not([data-view="a4"]) .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+    body:not([data-view="a4"]) .body p.pull{padding-left:14px; margin:16px 0 18px}
+    body:not([data-view="a4"]) .zoom{display:none}
+  }
+
+  @media (max-width: 480px){
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 12px);
+      padding:22px 16px 18px;
+    }
+    body:not([data-view="a4"]) h1{font-size:20px}
+    body:not([data-view="a4"]) h2.subhead{font-size:14.5px}
+    body:not([data-view="a4"]) figure{margin:12px 0 16px; width:100%; float:none}
+    .tool-btn{padding:5px 8px; font-size:0.76rem}
+    #fontScaleDisplay{min-width:38px; font-size:0.78rem}
+  }
+
+  @media print{
+    @page{size:A4; margin:0}
+    body{background:#fff !important; color:#000 !important; padding:0}
+    #book{zoom:1 !important}
+    #top-toolbar,.zoom,#toast{display:none !important}
+    .page{width:794px !important; min-height:1123px !important; margin:0 !important; padding:44px 60px 28px !important; background:#fff !important; color:#000 !important; box-shadow:none !important; break-after:page}
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 고정 툴바 (우측 상단 글자크기 가-/100%/가+, 반응형 뷰 전환, 음영변화 🌓, 복사, 공유) -->
+<header id="top-toolbar">
+  <div class="toolbar-left">
+    <span class="current-section-title" id="currentSectionTitle">앉아 사는 삶이 흔들릴 때 곁을 지키는 소리 (미가 1:8-16)</span>
+  </div>
+  <div class="toolbar-right">
+    <button type="button" class="tool-btn" onclick="changeFontSize(-1)" title="글자 작게">가-</button>
+    <span id="fontScaleDisplay">100%</span>
+    <button type="button" class="tool-btn" onclick="changeFontSize(1)" title="글자 크게">가+</button>
+    <button type="button" class="tool-btn" id="viewModeBtn" onclick="toggleViewMode()" title="A4 지면 / 모바일 반응형 뷰 전환">📱 모바일뷰</button>
+    <button type="button" class="tool-btn" onclick="toggleTheme()" title="다크/라이트 음영 전환">🌓</button>
+    <button type="button" class="tool-btn" onclick="copySermon()" title="본문 복사">📋 복사</button>
+    <button type="button" class="tool-btn" onclick="shareSermon()" title="공유하기">🔗 공유</button>
+  </div>
+</header>
+
+<main id="book">
+<article class="page">
+  <header class="runhead"><b>앉아 사는 삶이 흔들릴 때 곁을 지키는 소리 (미가 1:8-16)</b><span>01 · 2026년 12월 18일</span></header>
+  <p class="kicker">말씀과 묵상 · 에세이</p>
+  <h1 id="doc-title">앉아 사는 삶이 흔들릴 때 곁을 지키는 소리 (미가 1:8-16)</h1>
+  <h2 class="subhead"><span class="subhead-num">Ⅰ.</span>흔들리는 다섯 고을과 가게의 뒷이야기</h2>
+
+  <figure>
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" aria-label="지붕이 얹혀 흔들리는 다섯 고을과 동네 가게 계산대 상판 위에 손을 얹고 대화하는 두 사람">
+  <defs>
+    <linearGradient id="c18a2_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5ece0"/>
+      <stop offset="55%" stop-color="#eee1cf"/>
+      <stop offset="100%" stop-color="#e3d1ba"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="674" height="160" fill="url(#c18a2_bg)"/>
+  <rect x="0" y="136" width="674" height="24" fill="#d4bea2"/>
+  <line x1="0" y1="136" x2="674" y2="136" stroke="#78350f" stroke-width="1.4"/>
+  <!-- 좌측: 5채 모두 지붕을 얹고 미세하게 흔들리는 다섯 고을 -->
+  <g transform="rotate(-2 37 118)">
+    <rect x="22" y="98" width="28" height="38" fill="#9a3412" fill-opacity="0.7"/>
+    <polygon points="20,98 36,84 52,98" fill="#7c2d12"/>
+  </g>
+  <g transform="rotate(2 70 118)">
+    <rect x="56" y="104" width="26" height="32" fill="#b45309" fill-opacity="0.68"/>
+    <polygon points="54,104 69,91 84,104" fill="#9a3412"/>
+  </g>
+  <g transform="rotate(-1.5 104 115)">
+    <rect x="90" y="94" width="28" height="42" fill="#78350f" fill-opacity="0.74"/>
+    <polygon points="88,94 104,80 120,94" fill="#5c3d2e"/>
+  </g>
+  <g transform="rotate(2.2 138 118)">
+    <rect x="124" y="102" width="26" height="34" fill="#9a3412" fill-opacity="0.64"/>
+    <polygon points="122,102 137,89 152,102" fill="#7c2d12"/>
+  </g>
+  <g transform="rotate(-2 172 120)">
+    <rect x="158" y="106" width="28" height="30" fill="#b45309" fill-opacity="0.64"/>
+    <polygon points="156,106 172,93 188,106" fill="#9a3412"/>
+  </g>
+  <path d="M24 72 Q60 64 96 72 Q134 80 186 72" fill="none" stroke="#9a3412" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <rect x="24" y="18" width="164" height="22" rx="11" fill="#fffcf5" stroke="#9a3412" stroke-width="1"/>
+  <text x="106" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#7c2d12">다섯 고을 · 요셰벳</text>
+  <!-- 중앙: 동네 가게 -->
+  <rect x="224" y="42" width="154" height="94" fill="#fffaf0" stroke="#78350f" stroke-width="1.3"/>
+  <polygon points="218,42 384,42 376,58 226,58" fill="#9a3412"/>
+  <rect x="236" y="64" width="72" height="42" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <line x1="236" y1="76" x2="308" y2="76" stroke="#b45309" stroke-width="1.2"/>
+  <line x1="236" y1="86" x2="308" y2="86" stroke="#b45309" stroke-width="1.2"/>
+  <rect x="320" y="64" width="46" height="72" fill="#e7d8c3" stroke="#78350f" stroke-width="1"/>
+  <rect x="236" y="114" width="72" height="22" fill="#78350f" fill-opacity="0.8"/>
+  <!-- 우측: 계산대 상판 위에 손을 얹은 가게 주인과 이웃 -->
+  <rect x="482" y="96" width="68" height="40" fill="#8c6d4f"/>
+  <rect x="512" y="84" width="24" height="12" rx="2" fill="#334155"/>
+  <circle cx="452" cy="54" r="10.5" fill="#5c3d2e"/>
+  <rect x="448" y="64" width="8" height="6" fill="#5c3d2e"/>
+  <path d="M436 70 Q452 67 468 70 L470 108 L434 108 Z" fill="#b45309"/>
+  <path d="M466 74 L482 88 L494 93" fill="none" stroke="#b45309" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="495" cy="93" r="3.3" fill="#d4a373"/>
+  <path d="M438 74 L434 96 L444 102" fill="none" stroke="#9a3412" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="445" cy="102" r="3.2" fill="#d4a373"/>
+  <rect x="440" y="108" width="9" height="28" fill="#334155"/>
+  <rect x="455" y="108" width="9" height="28" fill="#334155"/>
+  <circle cx="584" cy="52" r="10.5" fill="#5c3d2e"/>
+  <rect x="580" y="62" width="8" height="6" fill="#5c3d2e"/>
+  <path d="M568 68 Q584 65 600 68 L602 108 L566 108 Z" fill="#334155"/>
+  <path d="M570 72 L556 86 L546 93" fill="none" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="545" cy="93" r="3.3" fill="#d4a373"/>
+  <path d="M598 72 L606 94 L596 102" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="595" cy="102" r="3.2" fill="#d4a373"/>
+  <rect x="572" y="108" width="9" height="28" fill="#1e293b"/>
+  <rect x="587" y="108" width="9" height="28" fill="#1e293b"/>
+  <rect x="440" y="18" width="176" height="22" rx="11" fill="#fffcf5" stroke="#334155" stroke-width="1"/>
+  <text x="528" y="33" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1e293b">“어떤 가게였습니까”</text>
+  <text x="108" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">앉아 사는 이의 흔들림</text>
+  <text x="301" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">문 닫는 동네 가게</text>
+  <text x="522" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">계산대 앞 끝까지 듣기</text>
+</svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 흔들리는 다섯 고을과 가게 앞의 대화</span><span>마지막 셈을 하기 전에 먼저 「어떤 가게였습니까」 묻고 끝까지 들어 보는 것입니다.</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">세무 일로 문을 닫는 동네 가게의 마지막 장부를 마주할 때면 마음이 무거워집니다. 미가 1장 8~16절도 이름 없는 「나」가 들개처럼 슬피 울겠다고 말하는 장면으로 열립니다. 15절의 <mark class="hl"><strong>「내가 장차 너를 소유할 자로 네게 이르게 하리니」가 단락의 중심입니다.</strong></mark> 재앙이 저절로 오지 않고 이 「나」가 차지할 사람을 데려온다는 선언이기 때문입니다. 이 길목에서 사빌과 사아난, 마롯과 라기스, 마레사 다섯 고을의 주민이 불립니다.</p>
+    <p class="essay-p">개역개정이 「주민」으로 옮긴 말은 히브리어로 「앉아 사는 여인」(요셰벳)입니다. 이 말이 다섯 고을 이름 앞에 한 번씩 붙어 삶의 자리를 또렷이 가리킵니다. 그러나 어느 고을에도 그대로 머물라는 말은 들리지 않고 흔들리는 소식만 이어집니다. 나가라 하고, 나오지 못한다 하고, 의지할 곳이 없게 된다는 말이 겹칩니다. <mark class="hl"><strong>다만 라기스에는 허물이 드러났다는 고발이 붙어 죄 없는 불행으로만 읽지 않습니다.</strong></mark></p>
+    <p class="pull essay-p">동네 단골 가게나 이사를 앞둔 이웃을 만날 때 이 다섯 고을의 이름이 떠오릅니다. 계산대에 찍힌 숫자 뒤에는 그 사람의 삶에서 빠져나간 세월이 놓여 있습니다. 마지막 셈을 하기 전에 먼저 「어떤 가게였습니까」 묻고 끝까지 들어 보는 것입니다. 문을 닫는 이웃 곁에 서는 일은 본문을 오늘 내 자리에 대어 본 적용입니다. 숫자보다 <mark class="hl"><strong>먼저 흔들리는 삶의 이야기를 듣는 것이 오늘의 첫걸음이 됩니다.</strong></mark></p>
+  </div>
+
+  <footer class="foot"><span>001</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+
+<article class="page">
+  <header class="runhead"><b>앉아 사는 삶이 흔들릴 때 곁을 지키는 소리 (미가 1:8-16)</b><span>02 / 03</span></header>
+  <h2 class="subhead" style="margin-top:18px"><span class="subhead-num">Ⅱ.</span>성문에 닿은 상처와 서로 다른 두 말씀</h2>
+
+  <figure style="margin-top:26px">
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" aria-label="하늘 구름에서 내려오는 재앙의 경로와 예루살렘 성문, 미가 1장과 신명기 14장을 담은 두 두루마리">
+  <defs>
+    <linearGradient id="c18b2_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4ede3"/>
+      <stop offset="50%" stop-color="#eae0d1"/>
+      <stop offset="100%" stop-color="#ded2bf"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="674" height="160" fill="url(#c18b2_bg)"/>
+  <rect x="0" y="136" width="674" height="24" fill="#cbb99f"/>
+  <line x1="0" y1="136" x2="674" y2="136" stroke="#5c3d2e" stroke-width="1.4"/>
+  <!-- 좌측: 구름 출처에서 내려오는 선과 유다 산길 -->
+  <path d="M154 34 Q166 18 184 22 Q202 14 214 30 Q222 42 204 44 L158 44 Q146 42 154 34 Z" fill="#94a3b8" fill-opacity="0.45"/>
+  <line x1="196" y1="42" x2="268" y2="78" stroke="#7c2d12" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <polygon points="268,78 258,76 263,68" fill="#7c2d12"/>
+  <path d="M20 136 Q84 96 144 106 Q194 114 246 136" fill="#b45309" fill-opacity="0.22"/>
+  <path d="M34 136 Q96 112 162 122 Q204 128 242 136" fill="none" stroke="#9a3412" stroke-width="2" stroke-dasharray="5 3"/>
+  <rect x="18" y="18" width="136" height="22" rx="11" fill="#fffcf5" stroke="#9a3412" stroke-width="1"/>
+  <text x="86" y="33" text-anchor="middle" font-size="9.2" font-weight="700" fill="#7c2d12">여호와 쪽 · 메에트</text>
+  <!-- 중앙: 예루살렘 성문 -->
+  <rect x="246" y="48" width="128" height="88" fill="#94a3b8" fill-opacity="0.42" stroke="#475569" stroke-width="1.4"/>
+  <rect x="246" y="38" width="20" height="12" fill="#64748b"/>
+  <rect x="282" y="38" width="20" height="12" fill="#64748b"/>
+  <rect x="318" y="38" width="20" height="12" fill="#64748b"/>
+  <rect x="354" y="38" width="20" height="12" fill="#64748b"/>
+  <path d="M286 136 L286 86 Q310 66 334 86 L334 136 Z" fill="#334155"/>
+  <path d="M262 54 L274 74 L268 96" fill="none" stroke="#9a3412" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="310" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">예루살렘 성문</text>
+  <!-- 우측: 간결한 두 두루마리 (미가 1:16 vs 신명기 14:1) -->
+  <rect x="406" y="28" width="116" height="80" fill="#fffaf0" stroke="#9a3412" stroke-width="1.2"/>
+  <rect x="400" y="22" width="128" height="9" rx="4.5" fill="#9a3412"/>
+  <rect x="400" y="104" width="128" height="9" rx="4.5" fill="#9a3412"/>
+  <text x="464" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">미가 1:16</text>
+  <text x="464" y="76" text-anchor="middle" font-size="9.5" fill="#5c3d2e">머리를 밀라(코르히)</text>
+  <text x="464" y="92" text-anchor="middle" font-size="8.8" fill="#78350f">고을을 향한 명</text>
+  <rect x="538" y="28" width="116" height="80" fill="#f8fafc" stroke="#334155" stroke-width="1.2"/>
+  <rect x="532" y="22" width="128" height="9" rx="4.5" fill="#334155"/>
+  <rect x="532" y="104" width="128" height="9" rx="4.5" fill="#334155"/>
+  <text x="596" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">신명기 14장</text>
+  <text x="596" y="76" text-anchor="middle" font-size="9.5" fill="#1e293b">털을 밀지 말라</text>
+  <text x="596" y="92" text-anchor="middle" font-size="8.8" fill="#475569">여럿을 향한 금함</text>
+  <text x="120" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">상처가 이른 길</text>
+  <text x="310" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">재앙이 임한 성문</text>
+  <text x="530" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">한 규칙으로 맞추지 않음</text>
+</svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 예루살렘 성문에 닿은 상처와 두 말씀</span><span>9절에서는 고칠 수 없는 상처가 유다를 지나 예루살렘 성문까지 닿습니다.</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">9절에서는 고칠 수 없는 상처가 유다를 지나 예루살렘 성문까지 닿습니다. 12절에서는 재앙이 여호와께로부터 예루살렘 성문에 임했다고 적혀 있습니다. 같은 성문에서 만난 상처와 재앙은 15절의 「이르다」라는 말로 다시 이어집니다. <mark class="hl"><strong>12절의 「여호와께로 말미암아」는 원어로 「여호와 쪽에서부터」(메에트)라는 뜻입니다.</strong></mark> 다만 여호와가 무엇을 했다는 문장은 없으며, 행함인지 허락인지도 밝히지 않습니다.</p>
+    <span class="break"></span>
+    <p class="essay-p">성문까지 상처가 닿고 재앙이 내려온 일 앞에서 본문은 출처만 조용히 적어 둡니다. 이 대목에서는 바로 할 일보다 본문이 남긴 말을 그대로 붙드는 일이 먼저입니다. 한편 10절은 가드에 알리지 말며 도무지 울지 말라고 울음을 말립니다. 반대로 16절은 사로잡혀 간 자녀 때문에 머리를 밀고 슬퍼하라고 명합니다. <mark class="hl"><strong>히브리어 「코르히」는 한 여인처럼 불린 고을이 몸으로 슬픔을 드러내라는 명령입니다.</strong></mark></p>
+    <p class="essay-p">누가복음 23장 28절에서 예수님은 「나를 위하여 울지 말고 너희와 너희 자녀를 위하여 울라」 하십니다. 두 본문은 몇몇 낱말이 겹칠 뿐 누가복음이 미가를 가져다 쓴 것은 아닙니다. 여럿에게 죽은 자를 위해 털을 밀지 말라 한 신명기 14장 1절과 고을에게 명한 미가는 다릅니다. <mark class="hl"><strong>여기에 통곡하며 머리털을 뜯으라는 이사야 22장 12절이 더해져도 성경은 이 셋을 한 규칙으로 맞추지 않습니다.</strong></mark></p>
+    <p class="essay-p">이 단락은 풀리지 않은 여러 겹의 물음을 그대로 남겨 둡니다. 15절의 이름 없는 「나」가 8절에서 우는 「나」와 같은지, 하나님인지 정하지 않습니다. 10절의 「티끌에 굴렀도다」는 「너는 구르라」는 명령으로 읽는 법과 본문 읽기가 둘로 갈립니다. 「울지 말라」가 가드 한 곳인지 단락 전체인지도 열어 둡니다. <mark class="hl"><strong>16절의 「사로잡혀」가 이미 일어난 일인지 앞날의 일인지도 판정하지 않습니다.</strong></mark></p>
+  </div>
+
+  <footer class="foot"><span>002</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+
+<article class="page">
+  <header class="runhead"><b>앉아 사는 삶이 흔들릴 때 곁을 지키는 소리 (미가 1:8-16)</b><span>03 / 03</span></header>
+  <h2 class="subhead" style="margin-top:18px"><span class="subhead-num">Ⅲ.</span>슬픈 부모의 곁과 낫지 않는 상처의 기도</h2>
+
+  <figure style="margin-top:26px">
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" aria-label="벤치에 나란히 앉아 무릎 위에 손을 얹고 슬픈 부모의 곁을 지키는 이웃과 창가 작은 책상 위 열린 성경">
+  <defs>
+    <linearGradient id="c18c2_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5efe6"/>
+      <stop offset="55%" stop-color="#ebe1d4"/>
+      <stop offset="100%" stop-color="#ddd0bf"/>
+    </linearGradient>
+    <radialGradient id="c18c2_win" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="674" height="160" fill="url(#c18c2_bg)"/>
+  <rect x="0" y="136" width="674" height="24" fill="#cbb9a1"/>
+  <line x1="0" y1="136" x2="674" y2="136" stroke="#5c3d2e" stroke-width="1.4"/>
+  <!-- 좌측: 벤치 다리는 양끝에 두고, 두 사람의 무릎·정강이·발을 바닥(y=136)에 접지 -->
+  <rect x="48" y="110" width="232" height="8" rx="2" fill="#78350f"/>
+  <rect x="54" y="118" width="7" height="18" fill="#78350f"/>
+  <rect x="266" y="118" width="7" height="18" fill="#78350f"/>
+  <!-- 슬퍼하는 부모 -->
+  <circle cx="118" cy="64" r="11" fill="#5c3d2e"/>
+  <rect x="114" y="74" width="8" height="5" fill="#5c3d2e"/>
+  <path d="M100 79 Q118 76 136 79 L140 110 L96 110 Z" fill="#475569"/>
+  <path d="M102 82 L98 94 L108 72" fill="none" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="109" cy="71" r="3.2" fill="#d4a373"/>
+  <path d="M134 82 L136 98 L128 106" fill="none" stroke="#334155" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="127" cy="106" r="3.2" fill="#d4a373"/>
+  <path d="M100 110 L100 134 L109 134 L109 116 L123 116 L123 134 L132 134 L132 110 Z" fill="#334155"/>
+  <ellipse cx="104" cy="135" rx="6" ry="2.5" fill="#1e293b"/>
+  <ellipse cx="127" cy="135" rx="6" ry="2.5" fill="#1e293b"/>
+  <!-- 곁에 앉은 이웃 (손을 자기 무릎과 벤치에 얹어 침묵 동행) -->
+  <circle cx="204" cy="58" r="11" fill="#5c3d2e"/>
+  <rect x="200" y="68" width="8" height="6" fill="#5c3d2e"/>
+  <path d="M186 74 Q204 71 222 74 L226 110 L182 110 Z" fill="#9a3412"/>
+  <path d="M188 78 L178 96 L186 106" fill="none" stroke="#9a3412" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="187" cy="106" r="3.3" fill="#d4a373"/>
+  <path d="M220 78 L224 96 L216 106" fill="none" stroke="#7c2d12" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="215" cy="106" r="3.2" fill="#d4a373"/>
+  <path d="M186 110 L186 134 L195 134 L195 116 L211 116 L211 134 L220 134 L220 110 Z" fill="#1e293b"/>
+  <ellipse cx="190" cy="135" rx="6" ry="2.5" fill="#0f172a"/>
+  <ellipse cx="215" cy="135" rx="6" ry="2.5" fill="#0f172a"/>
+  <rect x="48" y="18" width="226" height="22" rx="11" fill="#fffcf5" stroke="#9a3412" stroke-width="1"/>
+  <text x="161" y="33" text-anchor="middle" font-size="9.8" font-weight="700" fill="#7c2d12">참으라는 말을 아끼고 곁에 앉음</text>
+  <!-- 중앙: 밤 창문 -->
+  <rect x="320" y="22" width="126" height="78" rx="4" fill="#334155" stroke="#78350f" stroke-width="1.4"/>
+  <circle cx="383" cy="61" r="46" fill="url(#c18c2_win)"/>
+  <line x1="383" y1="22" x2="383" y2="100" stroke="#e2d2be" stroke-width="1.2"/>
+  <line x1="320" y1="61" x2="446" y2="61" stroke="#e2d2be" stroke-width="1.2"/>
+  <circle cx="348" cy="40" r="2" fill="#fef3c7"/>
+  <circle cx="416" cy="36" r="2.4" fill="#fef3c7"/>
+  <circle cx="426" cy="78" r="1.8" fill="#fef3c7"/>
+  <!-- 우측: 창가 작은 탁자(y=102) 위 펼쳐진 성경과 예레미야 15장 18절 -->
+  <rect x="478" y="102" width="172" height="8" rx="2" fill="#78350f"/>
+  <rect x="490" y="110" width="8" height="26" fill="#78350f"/>
+  <rect x="630" y="110" width="8" height="26" fill="#78350f"/>
+  <polygon points="492,102 508,66 564,66 564,102" fill="#fffef8" stroke="#7c2d12" stroke-width="1.2"/>
+  <polygon points="564,102 564,66 620,66 636,102" fill="#fffaf0" stroke="#7c2d12" stroke-width="1.2"/>
+  <text x="532" y="84" text-anchor="middle" font-size="8.8" font-weight="700" fill="#7c2d12">예레미야 15장</text>
+  <text x="596" y="84" text-anchor="middle" font-size="8.8" fill="#9a3412">어찌 됨이니이까</text>
+  <rect x="484" y="18" width="160" height="22" rx="11" fill="#fffcf5" stroke="#7c2d12" stroke-width="1"/>
+  <text x="564" y="33" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c2d12">오래 낫지 않는 병의 기도</text>
+  <text x="161" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">부모 곁의 침묵</text>
+  <text x="383" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">위로 없는 밤을 지남</text>
+  <text x="564" y="151" text-anchor="middle" font-size="9.5" fill="#5c3d2e">아룀과 부탁의 기도</text>
+</svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 슬픈 부모 곁에 앉은 자리와 오래 앓는 기도</span><span>16절은 그 슬픔을 줄이라 하지 않고 머리를 밀며 몸으로 드러내라고 명합니다.</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">자녀를 잃거나 빼앗긴 부모를 마주하면 무슨 말로도 위로가 되지 않습니다. 16절은 그 슬픔을 줄이라 하지 않고 머리를 밀며 몸으로 드러내라고 명합니다. <mark class="hl"><strong>그러므로 자녀를 잃은 부모 앞에서 슬픔을 참으라는 말을 아끼고 곁에 앉습니다.</strong></mark> 다만 이 말씀을 건넬 때에는 죽은 이를 위해 털을 밀지 말라는 신명기의 다름도 함께 놓고 건넵니다. 교회에 부끄러운 일이 생길 때도 알리지 말라는 말과 슬퍼하라는 말을 함께 읽습니다.</p>
+    <p class="essay-p">그러나 이야기를 듣거나 곁을 지키는 걸음마저 지금은 내딛기 어려운 분도 있습니다. 오래 낫지 않는 병이나 사고, 수술 뒤 예전으로 돌아오지 않는 몸을 안은 분입니다. <mark class="hl"><strong>본문 안의 상처 주인은 고을들이며, 곧 낫는다는 답도 당장 무언가를 해내라는 요구도 없습니다.</strong></mark> 오래 앓는 한 사람에게 예레미야 15장 18절을 건네는 것도 본문을 오늘 내 자리에 대어 본 적용입니다. 「상처가 중하여 낫지 아니함은 어찌 됨이니이까」 하고 따져 묻는 기도가 성경에 남았습니다.</p>
+  </div>
+  <section class="address">
+    <p class="essay-p">이 단락은 고을 이름을 부르며 걷다가 위로 없이 슬픔의 명령으로 닫힙니다. 이 단락에는 여호와께서 직접 건져 주신다는 말이 없기에, 오늘은 감사보다 아룀과 부탁을 먼저 올립니다. 주님, 낫지 않는 상처가 아직 우리 곁에 있으니 그 까닭을 주님께 아룁니다. 문을 닫는 가게와 이사 가는 이웃의 이야기를 서둘러 셈으로 덮지 않게 해 주십시오. 자녀를 잃은 이 앞에서 참으라는 말을 앞세우지 않고, 우리 슬픔도 숨기지 않기 원합니다. <mark class="hl"><strong>예수님의 이름으로 기도합니다.</strong></mark> 아멘.</p>
+  </section>
+
+  <footer class="foot"><span>003</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+</main>
+
+<div class="zoom" role="group" aria-label="지면 확대·축소">
+  <button type="button" id="zout" aria-label="축소">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg>
+  </button>
+  <output id="zval">100%</output>
+  <button type="button" id="zin" aria-label="확대">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg>
+  </button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const fontSizes = [14, 16, 18, 20, 22, 24.3, 26];
+  const defaultFontSize = 18;
+  let currentFontSize = 18;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function applyFontSize(size) {
+    currentFontSize = size;
+    document.documentElement.style.setProperty('--body-size', size + 'px');
+    document.documentElement.style.setProperty('--pull-size', size + 'px');
+    document.documentElement.style.setProperty('--addr-size', size + 'px');
+    const percent = Math.round((size / defaultFontSize) * 100) + '%';
+    document.getElementById('fontScaleDisplay').textContent = percent;
+    try {
+      localStorage.setItem('ait_html_font_size', size);
+    } catch(e) {}
+  }
+
+  function changeFontSize(delta) {
+    let idx = fontSizes.indexOf(currentFontSize);
+    if (idx === -1) idx = fontSizes.indexOf(defaultFontSize);
+    let nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < fontSizes.length) {
+      applyFontSize(fontSizes[nextIdx]);
+      showToast(`글자 크기 ${fontSizes[nextIdx]}px (${Math.round((fontSizes[nextIdx]/defaultFontSize)*100)}%)`);
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('ait_html_theme', next);
+    } catch(e) {}
+    showToast(next === 'dark' ? '다크 모드가 적용되었습니다.' : '라이트 모드가 적용되었습니다.');
+  }
+
+  function updateViewModeButton(mode) {
+    const btn = document.getElementById('viewModeBtn');
+    if (!btn) return;
+    if (mode === 'mobile') {
+      btn.textContent = '📄 A4뷰';
+      btn.title = 'A4 1단 지면 양식으로 보기';
+    } else {
+      btn.textContent = '📱 모바일뷰';
+      btn.title = '모바일 반응형 양식으로 보기';
+    }
+  }
+
+  function applyViewMode(mode, notify) {
+    document.body.setAttribute('data-view', mode);
+    updateViewModeButton(mode);
+    try {
+      localStorage.setItem('ait_html_view_mode', mode);
+    } catch(e) {}
+    if (notify) {
+      showToast(mode === 'mobile' ? '모바일 반응형 뷰가 적용되었습니다.' : 'A4 1단 지면 뷰가 적용되었습니다.');
+    }
+  }
+
+  function toggleViewMode() {
+    const current = document.body.getAttribute('data-view') || (window.innerWidth <= 840 ? 'mobile' : 'a4');
+    const next = current === 'mobile' ? 'a4' : 'mobile';
+    applyViewMode(next, true);
+  }
+
+  function sermonText() {
+    const title = document.getElementById('doc-title').innerText.trim();
+    const paragraphs = Array.from(document.querySelectorAll('.essay-p'))
+      .map(p => p.innerText.trim());
+    return `[${title}]\n\n${paragraphs.join('\n\n')}`;
+  }
+
+  async function copySermon() {
+    try {
+      await navigator.clipboard.writeText(sermonText());
+      showToast('본문 텍스트가 클립보드에 복사되었습니다.');
+    } catch (err) {
+      showToast('복사 기능을 지원하지 않습니다.');
+    }
+  }
+
+  async function shareSermon() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          url: window.location.href
+        });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('페이지 링크가 복사되었습니다.');
+    } catch (e) {
+      showToast('공유 기능을 지원하지 않는 환경입니다.');
+    }
+  }
+
+  (function(){
+    var book = document.getElementById('book');
+    var out = document.getElementById('zval');
+    var steps = [0.36, 0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5];
+    var i = 5;
+    function apply(){
+      book.style.zoom = steps[i];
+      out.textContent = Math.round(steps[i]*100) + '%';
+    }
+    document.getElementById('zout').addEventListener('click', function(){
+      if(i>0){ i--; apply(); }
+    });
+    document.getElementById('zin').addEventListener('click', function(){
+      if(i<steps.length-1){ i++; apply(); }
+    });
+  })();
+
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const savedTheme = localStorage.getItem('ait_html_theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      const savedSize = localStorage.getItem('ait_html_font_size');
+      if (savedSize && fontSizes.includes(Number(savedSize))) {
+        applyFontSize(Number(savedSize));
+      }
+    } catch(e) {}
+    updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+  });
+
+  window.addEventListener('resize', function() {
+    if (!document.body.getAttribute('data-view')) {
+      updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+    }
+  });
+</script>
+</body>
+</html>
