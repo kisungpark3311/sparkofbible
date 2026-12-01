@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1329">
+<title>약속을 가진 우리, 먼저 나를 묻고 몸과 손을 살피며 (고린도후서 6:14-7:1) — 1단 지면</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  @import url('https://cdn.jsdelivr.net/font-kopub/1.0/KoPubBatang.css');
+
+  :root{
+    --ink:#24302c;
+    --ink-2:#24302c;
+    --mute:#64748b;
+    --rule:#d8d0c6;
+    --rust:#9a4a2e;
+    --accent:#2563eb;
+    --paper:#fffdf8;
+    --desk:#e8e4de;
+    --toolbar-bg:rgba(255, 253, 248, 0.95);
+    --btn-bg:#f8fafc;
+    --body-size:18px;
+    --pull-size:18px;
+    --addr-size:18px;
+  }
+
+  [data-theme="dark"]{
+    --ink:#f1f5f9;
+    --ink-2:#f1f5f9;
+    --mute:#94a3b8;
+    --rule:#233554;
+    --rust:#60a5fa;
+    --accent:#3b82f6;
+    --paper:#152238;
+    --desk:#0b1329;
+    --toolbar-bg:rgba(21, 34, 56, 0.95);
+    --btn-bg:#0b1329;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background-color:var(--desk);
+    color:var(--ink);
+    font-family:'KoPub Batang', 'KoPubWorldBatang', serif;
+    line-height:1.8;
+    word-break:keep-all;
+    padding:0 0 110px;
+    transition:background-color .2s, color .2s;
+  }
+
+  /* ---------- 상단 고정 툴바 (우측 상단 글자크기 · 음영변화 · 복사 · 공유) ---------- */
+  #top-toolbar{
+    position:sticky;
+    top:0;
+    height:60px;
+    background:var(--toolbar-bg);
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    z-index:50;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    margin-bottom:32px;
+    transition:background-color .2s, border-color .2s;
+  }
+  .toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    overflow:hidden;
+  }
+  .current-section-title{
+    font-family:'Pretendard', sans-serif;
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .tool-btn{
+    background:var(--btn-bg);
+    border:1px solid var(--rule);
+    color:var(--ink);
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:0.85rem;
+    font-family:'Pretendard', sans-serif;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    transition:all .2s;
+  }
+  .tool-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  .tool-btn:active{
+    transform:scale(.96);
+  }
+  #fontScaleDisplay{
+    font-size:0.85rem;
+    font-family:'Pretendard', sans-serif;
+    font-weight:600;
+    min-width:44px;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  /* ---------- page (A4, 794×1123) ---------- */
+  .page{
+    width:794px; min-height:1123px;
+    margin:0 auto 40px;
+    background:var(--paper);
+    box-shadow:0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.14);
+    padding:44px 60px 28px;
+    display:flex; flex-direction:column;
+    transition:background-color .2s, color .2s, box-shadow .2s;
+  }
+  .runhead{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+    padding-bottom:10px; border-bottom:1px solid var(--ink);
+    font-size:12px; letter-spacing:.08em;
+  }
+  .runhead b{font-weight:700}
+  .runhead span{color:var(--mute); white-space:nowrap}
+
+  .kicker{
+    margin:32px 0 0;
+    font-size:13px; font-weight:500;
+    letter-spacing:1px; color:var(--rust);
+  }
+  h1{
+    margin:12px 0 16px;
+    font-size:26px; line-height:1.4; font-weight:700; letter-spacing:-0.5px;
+    color:var(--ink);
+    word-break:keep-all;
+  }
+
+  /* ---------- 중간제목 (3개 내외 · 좌측 포인트 보더) ---------- */
+  h2.subhead{
+    margin:6px 0 14px;
+    padding:3px 0 3px 11px;
+    border-left:3.5px solid var(--rust);
+    font-family:'Pretendard', 'KoPub Batang', sans-serif;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:700;
+    letter-spacing:-0.3px;
+    color:var(--rust);
+    word-break:keep-all;
+  }
+  h2.subhead .subhead-num{
+    font-family:'KoPub Batang', serif;
+    font-weight:700;
+    margin-right:5px;
+    opacity:0.92;
+  }
+
+  /* ---------- figure (페이지 상단 전폭 컷 일러스트) ---------- */
+  figure{
+    margin:18px 0 26px;
+    width:100%;
+  }
+  .photo{
+    position:relative;
+    height:160px;
+    overflow:hidden;
+    background:#1a222d;
+    border-radius:2px;
+  }
+  .photo svg{display:block; width:100%; height:100%}
+  .photo img{display:block; width:100%; height:100%; object-fit:cover; object-position:center;}
+  .cut-caption{
+    margin-top:6px;
+    font-family:'Pretendard', sans-serif;
+    font-size:11.5px;
+    color:var(--mute);
+    letter-spacing:.02em;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .cut-caption span:first-child{
+    font-weight:600;
+    color:var(--ink);
+  }
+  .cut-caption span:last-child{
+    font-style:italic;
+    opacity:0.88;
+    white-space:nowrap;
+  }
+
+  .night{
+    background:
+      radial-gradient(1.4px 1.4px at 12% 22%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 22% 58%, #f6e7b8 60%, transparent),
+      radial-gradient(1.6px 1.6px at 31% 14%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 41% 70%, #fff 60%, transparent),
+      radial-gradient(1.2px 1.2px at 48% 35%, #f6e7b8 60%, transparent),
+      radial-gradient(1px 1px at 57% 12%, #fff 60%, transparent),
+      radial-gradient(1.4px 1.4px at 82% 62%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 90% 20%, #f6e7b8 60%, transparent),
+      radial-gradient(1.2px 1.2px at 94% 78%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 6% 80%, #fff 60%, transparent),
+      radial-gradient(1px 1px at 66% 84%, #f6e7b8 60%, transparent),
+      radial-gradient(120% 90% at 70% 10%, #2c3a63 0%, #141b30 70%);
+  }
+  .night::before,.night::after{content:""; position:absolute; background:rgba(255,255,255,.10)}
+  .night::before{left:50%; top:0; bottom:0; width:6px; transform:translateX(-50%)}
+  .night::after{left:0; right:0; top:50%; height:6px}
+  .moon{
+    position:absolute; left:68%; top:18%;
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(90deg, transparent 50%, #f3d27c 50%);
+    filter:drop-shadow(0 0 12px rgba(243,210,124,.45));
+  }
+
+  /* ---------- body (AI-HTML 서체·굵기·크기·행간 + 핵심 구절 형광·볼드 강조) ---------- */
+  .body{
+    display:block;
+    font-size:var(--body-size);
+    transition:font-size .2s ease;
+  }
+  .body::after{
+    content:"";
+    display:table;
+    clear:both;
+  }
+  .body p{
+    margin:0 0 24px 0;
+  }
+  .body p.dc::first-letter{
+    float:left; margin:4px 12px 0 0;
+    font-size:52px; line-height:.9; font-weight:700; color:var(--rust);
+  }
+  .body p.pull{
+    margin:20px 0 24px; padding:4px 0 4px 20px;
+    border-left:3px solid var(--rust);
+    font-size:var(--pull-size); line-height:1.8; font-weight:400; color:var(--ink);
+  }
+  .break{display:block; width:36px; height:1px; margin:20px auto 26px; background:var(--rust)}
+
+  /* 핵심 구절 형광펜 + 볼드체 강조 (은은한 웜 골드 톤) */
+  mark.hl, .hl{
+    background:linear-gradient(to top, rgba(250, 204, 21, 0.24) 46%, transparent 46%);
+    color:var(--ink);
+    font-weight:700;
+    padding:0 2px;
+    border-radius:2px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  strong.kw, .kw, .body strong, .address strong{
+    font-weight:700;
+    color:var(--ink);
+  }
+  [data-theme="dark"] mark.hl, [data-theme="dark"] .hl{
+    background:linear-gradient(to top, rgba(234, 179, 8, 0.22) 46%, transparent 46%);
+    color:#fef3c7;
+    font-weight:700;
+  }
+
+  /* 결미 단락 */
+  .address{
+    margin:12px 0 6px; padding:22px 0 2px;
+    border-top:1px solid var(--ink);
+    font-size:var(--addr-size);
+    transition:font-size .2s ease;
+  }
+  .address p{
+    margin:0 0 24px 0;
+    font-weight:400;
+  }
+
+  .foot{
+    margin-top:auto; padding-top:12px;
+    border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between;
+    font-size:12px; color:var(--mute); letter-spacing:.04em;
+  }
+
+  /* ---------- zoom control ---------- */
+  .zoom{
+    position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:4px;
+    padding:6px 10px; border-radius:999px;
+    background:var(--paper); border:1px solid var(--rule);
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+    font-family:'Pretendard', sans-serif;
+    z-index:10;
+  }
+  .zoom button{
+    width:40px; height:40px; border:0; border-radius:50%; background:transparent;
+    color:var(--mute); cursor:pointer; display:grid; place-items:center;
+  }
+  .zoom button:hover{background:var(--btn-bg); color:var(--ink)}
+  .zoom output{min-width:56px; text-align:center; font-size:13.5px; font-weight:600; color:var(--ink)}
+
+  /* ---------- 토스트 알림 ---------- */
+  #toast{
+    position:fixed; bottom:84px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:rgba(15, 23, 42, 0.92); color:#fff;
+    padding:12px 24px; border-radius:30px;
+    font-family:'Pretendard', sans-serif;
+    font-size:0.9rem; opacity:0; transition:all .3s cubic-bezier(.4, 0, .2, 1);
+    pointer-events:none; z-index:1000; white-space:nowrap;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+  }
+  #toast.show{
+    transform:translateX(-50%) translateY(0); opacity:1;
+  }
+
+  /* ---------- A4 양식 & 모바일 반응형 자동 전환 + 수동 뷰 전환 지원 ---------- */
+  body[data-view="mobile"] #book{
+    zoom:1 !important;
+  }
+  body[data-view="mobile"] .page{
+    width:min(100% - 24px, 680px);
+    min-height:auto;
+    margin:0 auto 20px;
+    padding:28px 22px 22px;
+    border-radius:10px;
+  }
+  body[data-view="mobile"] .runhead{
+    flex-wrap:wrap;
+    gap:4px 10px;
+    font-size:11.5px;
+  }
+  body[data-view="mobile"] .kicker{margin-top:20px; font-size:12px}
+  body[data-view="mobile"] h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+  body[data-view="mobile"] h2.subhead{font-size:15.5px; margin:4px 0 12px}
+  body[data-view="mobile"] figure{
+    margin:14px 0 18px;
+    width:100%;
+    float:none;
+    max-width:none;
+    padding:0;
+    border:none;
+    box-shadow:none;
+    background:transparent;
+  }
+  body[data-view="mobile"] .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+  body[data-view="mobile"] .cut-caption{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:11px;
+  }
+  body[data-view="mobile"] .cut-caption span:last-child{
+    white-space:nowrap;
+  }
+  body[data-view="mobile"] .body p{margin:0 0 18px 0}
+  body[data-view="mobile"] .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+  body[data-view="mobile"] .body p.pull{padding-left:14px; margin:16px 0 18px}
+  body[data-view="mobile"] .zoom{
+    display:none;
+  }
+
+  @media (max-width: 840px){
+    body{padding:0 0 48px}
+    #top-toolbar{
+      height:auto;
+      min-height:54px;
+      padding:8px 12px;
+      margin-bottom:16px;
+      flex-direction:column;
+      align-items:stretch;
+      gap:6px;
+    }
+    .toolbar-left{
+      display:flex;
+      justify-content:center;
+    }
+    .current-section-title{
+      font-size:0.84rem;
+      text-align:center;
+    }
+    .toolbar-right{
+      width:100%;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tool-btn{
+      padding:5px 9px;
+      font-size:0.8rem;
+    }
+    body:not([data-view="a4"]) #book{zoom:1 !important}
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 20px);
+      min-height:auto;
+      margin:0 auto 18px;
+      padding:26px 20px 20px;
+      border-radius:8px;
+    }
+    body:not([data-view="a4"]) .runhead{
+      flex-wrap:wrap;
+      gap:4px 10px;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .kicker{margin-top:20px; font-size:12px}
+    body:not([data-view="a4"]) h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+    body:not([data-view="a4"]) h2.subhead{font-size:15.5px; margin:4px 0 12px}
+    body:not([data-view="a4"]) figure{
+      margin:14px 0 18px;
+      width:100%;
+      float:none;
+      max-width:none;
+      padding:0;
+      border:none;
+      box-shadow:none;
+      background:transparent;
+    }
+    body:not([data-view="a4"]) .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+    body:not([data-view="a4"]) .cut-caption{
+      flex-direction:row;
+      justify-content:space-between;
+      align-items:baseline;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .cut-caption span:last-child{
+      white-space:nowrap;
+    }
+    body:not([data-view="a4"]) .body p{margin:0 0 18px 0}
+    body:not([data-view="a4"]) .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+    body:not([data-view="a4"]) .body p.pull{padding-left:14px; margin:16px 0 18px}
+    body:not([data-view="a4"]) .zoom{display:none}
+  }
+
+  @media (max-width: 480px){
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 12px);
+      padding:22px 16px 18px;
+    }
+    body:not([data-view="a4"]) h1{font-size:20px}
+    body:not([data-view="a4"]) h2.subhead{font-size:14.5px}
+    body:not([data-view="a4"]) figure{margin:12px 0 16px; width:100%; float:none}
+    .tool-btn{padding:5px 8px; font-size:0.76rem}
+    #fontScaleDisplay{min-width:38px; font-size:0.78rem}
+  }
+
+  @media print{
+    @page{size:A4; margin:0}
+    body{background:#fff !important; color:#000 !important; padding:0}
+    #book{zoom:1 !important}
+    #top-toolbar,.zoom,#toast{display:none !important}
+    .page{width:794px !important; min-height:1123px !important; margin:0 !important; padding:44px 60px 28px !important; background:#fff !important; color:#000 !important; box-shadow:none !important; break-after:page}
+  }
+</style>
+</head>
+<body>
+
+<!-- 상단 고정 툴바 (우측 상단 글자크기 가-/100%/가+, 반응형 뷰 전환, 음영변화 🌓, 복사, 공유) -->
+<header id="top-toolbar">
+  <div class="toolbar-left">
+    <span class="current-section-title" id="currentSectionTitle">약속을 가진 우리, 먼저 나를 묻고 몸과 손을 살피며 (고린도후서 6:14-7:1)</span>
+  </div>
+  <div class="toolbar-right">
+    <button type="button" class="tool-btn" onclick="changeFontSize(-1)" title="글자 작게">가-</button>
+    <span id="fontScaleDisplay">100%</span>
+    <button type="button" class="tool-btn" onclick="changeFontSize(1)" title="글자 크게">가+</button>
+    <button type="button" class="tool-btn" id="viewModeBtn" onclick="toggleViewMode()" title="A4 지면 / 모바일 반응형 뷰 전환">📱 모바일뷰</button>
+    <button type="button" class="tool-btn" onclick="toggleTheme()" title="다크/라이트 음영 전환">🌓</button>
+    <button type="button" class="tool-btn" onclick="copySermon()" title="본문 복사">📋 복사</button>
+    <button type="button" class="tool-btn" onclick="shareSermon()" title="공유하기">🔗 공유</button>
+  </div>
+</header>
+
+<main id="book">
+<article class="page">
+  <header class="runhead"><b>약속을 가진 우리, 먼저 나를 묻고 몸과 손을 살피며 (고린도후서 6:14-7:1)</b><span>01 · 2026년 12월 02일</span></header>
+  <p class="kicker">말씀과 묵상 · 에세이</p>
+  <h1 id="doc-title">약속을 가진 우리, 먼저 나를 묻고 몸과 손을 살피며 (고린도후서 6:14-7:1)</h1>
+  <h2 class="subhead"><span class="subhead-num">Ⅰ.</span>짝이 맞지 않는 멍에와 믿지 않는 자의 이름</h2>
+
+  <figure>
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="성경 모임 탁자 앞 의자에 앉은 두 사람 가운데 한 사람이 자기 가슴으로 손을 모아 스스로를 묻고, 옆 땅 위에 서로 다른 두 고리의 나무 멍에와 열린 가정의 등불이 놓인 그림"><defs><linearGradient id="c1202_01_bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#faf5eb"/><stop offset="58%" stop-color="#f2e9d8"/><stop offset="100%" stop-color="#e7dcc8"/></linearGradient><radialGradient id="c1202_01_lamp" cx="24%" cy="25%" r="38%"><stop offset="0%" stop-color="#f2cf7e" stop-opacity="0.42"/><stop offset="100%" stop-color="#f2cf7e" stop-opacity="0"/></radialGradient><linearGradient id="c1202_01_wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b57952"/><stop offset="100%" stop-color="#885232"/></linearGradient></defs><rect width="674" height="160" fill="url(#c1202_01_bg)"/><rect width="674" height="160" fill="url(#c1202_01_lamp)"/><rect x="0" y="132" width="674" height="28" fill="#dfd2bc"/><line x1="0" y1="132" x2="674" y2="132" stroke="#9c4a2f" stroke-width="1.2" stroke-opacity="0.45"/><rect x="62" y="84" width="5" height="48" fill="#6c4125"/><rect x="62" y="104" width="34" height="5" fill="#6c4125"/><rect x="254" y="84" width="5" height="48" fill="#6c4125"/><rect x="224" y="104" width="35" height="5" fill="#6c4125"/><circle cx="86" cy="68" r="8" fill="#2f4156"/><rect x="83" y="75" width="6" height="6" fill="#2f4156"/><path d="M72 132 L72 106 L76 80 L96 80 L100 106 L100 132 Z" fill="#2f4156"/><path d="M94 86 L104 91 L88 94" fill="none" stroke="#2f4156" stroke-width="2.8" stroke-linecap="round"/><path d="M76 86 L69 96 L78 102" fill="none" stroke="#2f4156" stroke-width="2.6" stroke-linecap="round"/><circle cx="236" cy="68" r="8" fill="#9c4a2f"/><rect x="233" y="75" width="6" height="6" fill="#9c4a2f"/><path d="M222 132 L222 106 L226 80 L246 80 L250 106 L250 132 Z" fill="#9c4a2f"/><path d="M228 86 L210 96" fill="none" stroke="#9c4a2f" stroke-width="2.8" stroke-linecap="round"/><path d="M246 86 L251 96 L242 102" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round"/><rect x="102" y="98" width="120" height="34" rx="3" fill="url(#c1202_01_wood)"/><rect x="96" y="93" width="132" height="6" rx="2" fill="#754429"/><path d="M142 93 L146 79 L162 81 L162 93 Z" fill="#fffdf8" stroke="#8e5738" stroke-width="1"/><path d="M162 93 L162 81 L178 79 L182 93 Z" fill="#f5ede0" stroke="#8e5738" stroke-width="1"/><line x1="149" y1="84" x2="159" y2="85" stroke="#2f4156" stroke-width="0.9"/><line x1="165" y1="85" x2="175" y2="84" stroke="#9c4a2f" stroke-width="0.9"/><rect x="308" y="114" width="12" height="18" fill="#885232"/><rect x="414" y="120" width="12" height="12" fill="#885232"/><path d="M292 110 L446 118 L444 125 L290 117 Z" fill="#a36b46" stroke="#6c4125" stroke-width="1"/><ellipse cx="324" cy="103" rx="16" ry="12" fill="none" stroke="#2f4156" stroke-width="3"/><ellipse cx="404" cy="110" rx="10" ry="8" fill="none" stroke="#4f6b58" stroke-width="2.5"/><path d="M516 132 L516 74 L554 52 L592 74 L592 132 Z" fill="#f6efe2" stroke="#8e5738" stroke-width="1.3"/><rect x="542" y="96" width="24" height="36" fill="#e4d4be" stroke="#8e5738" stroke-width="1"/><rect x="526" y="78" width="16" height="14" fill="#f7cf77" fill-opacity="0.72" stroke="#8e5738" stroke-width="0.9"/><rect x="566" y="78" width="16" height="14" fill="#f7cf77" fill-opacity="0.72" stroke="#8e5738" stroke-width="0.9"/><path d="M614 132 L614 90 L638 90 L638 132 Z" fill="#d7cab5" stroke="#8e5738" stroke-width="1"/><text x="162" y="30" font-family="serif" font-size="11" fill="#2f4156" text-anchor="middle">먼저 나를 묻는 모임</text><text x="368" y="30" font-family="serif" font-size="11" fill="#9c4a2f" text-anchor="middle">ἑτεροζυγοῦντες · 다른 종류와 한 멍에</text><text x="554" y="30" font-family="serif" font-size="10.5" fill="#4f6b58" text-anchor="middle">이웃의 삶은 끊지 않음</text></svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 짝이 맞지 않는 멍에와 믿지 않는 자의 이름</span><span>고린도후서 6:14-15 · 「다른 종류와 한 멍에」(ἑτεροζυγοῦντες)를 메지 말며 나를 묻다</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">성경 모임에서 고린도후서 6장 14절을 읽으면 분위기가 굳습니다. 바로 「믿지 않는 자와 멍에를 함께 메지 말라」는 말씀 때문이지요. 머릿속에는 당장 가족이나 동료, 친구의 얼굴이 스칩니다. <mark class="hl"><strong>그러나 본문이 먼저 겨누는 것은 남이 아니라 「너희」 자신입니다.</strong></mark> 바울은 6장 14절부터 16절 앞머리까지 다섯 차례나 짝이 맞지 않는 멍에를 묻지요.</p>
+    <p class="essay-p">여기서 「멍에를 함께 메지」(ἑτεροζυγοῦντες)는 다른 종류와 한 멍에를 멘다는 뜻입니다. 이어 의와 불법, 빛과 어둠, 그리스도와 벨리알이 잇달아 나옵니다. 믿는 자와 믿지 않는 자, 하나님의 성전과 우상까지 다섯 짝을 묻지요. 이 가운데 이름과 이름이 맞서는 짝은 15절의 그리스도와 벨리알 하나뿐입니다. <mark class="hl"><strong>본문은 짝을 늘어놓을 뿐 서로 이어 붙이지 않으니, 이웃이 벨리알에게 속했다는 뜻은 아니지요.</strong></mark></p>
+    <p class="pull essay-p">여기에는 결혼이나 장사를 말하는 낱말도 없습니다. 고린도전서 7장 12절에서도 바울은 믿지 않는 아내와 살기를 좋아하거든 버리지 말라 썼습니다. 결혼이나 동업, 사귐을 끊으라는 규정이 아니지요. 단락은 「너희」로 열려 「우리」로 닫히니, 짝들은 마지막 권면의 근거라기보다 문을 여는 말이지요. <mark class="hl"><strong>모임에서도 아는 사람의 이름을 넣지 말고, 내가 누구와 짝이 맞지 않는 멍에를 메고 있나 먼저 묻습니다.</strong></mark></p>
+  </div>
+
+  <footer class="foot"><span>001</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+
+<article class="page">
+  <header class="runhead"><b>약속을 가진 우리, 먼저 나를 묻고 몸과 손을 살피며 (고린도후서 6:14-7:1)</b><span>02 / 03</span></header>
+  <h2 class="subhead" style="margin-top:18px"><span class="subhead-num">Ⅱ.</span>성전이라 불린 약속과 바울이 함께 선 권면</h2>
+
+  <figure style="margin-top:26px">
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="건물 성전이 아니라 빛 아래 함께 선 사람들이 살아 계신 성전으로 서고, 오른쪽에 두 개의 열린 두루마리가 나란히 놓인 그림"><defs><linearGradient id="c1202_02_bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f8f2e6"/><stop offset="55%" stop-color="#f3ead9"/><stop offset="100%" stop-color="#eae0cd"/></linearGradient><radialGradient id="c1202_02_glow" cx="30%" cy="24%" r="36%"><stop offset="0%" stop-color="#f2cb6e" stop-opacity="0.52"/><stop offset="100%" stop-color="#f2cb6e" stop-opacity="0"/></radialGradient></defs><rect width="674" height="160" fill="url(#c1202_02_bg)"/><rect width="674" height="160" fill="url(#c1202_02_glow)"/><rect x="0" y="132" width="674" height="28" fill="#dfd2bc"/><line x1="0" y1="132" x2="674" y2="132" stroke="#8e5738" stroke-width="1.1" stroke-opacity="0.45"/><path d="M48 132 L48 76 L92 52 L136 76 L136 132" fill="none" stroke="#9c8e7d" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="64" y1="82" x2="64" y2="132" stroke="#9c8e7d" stroke-width="1" stroke-dasharray="3 3"/><line x1="120" y1="82" x2="120" y2="132" stroke="#9c8e7d" stroke-width="1" stroke-dasharray="3 3"/><polygon points="204,20 144,132 288,132" fill="#f2cb6e" fill-opacity="0.24"/><circle cx="174" cy="74" r="8" fill="#2f4156"/><rect x="171" y="81" width="6" height="6" fill="#2f4156"/><path d="M160 132 L164 86 L184 86 L188 132 Z" fill="#2f4156"/><circle cx="212" cy="70" r="8.5" fill="#9c4a2f"/><rect x="209" y="77" width="6" height="6" fill="#9c4a2f"/><path d="M198 132 L202 82 L222 82 L226 132 Z" fill="#9c4a2f"/><circle cx="250" cy="75" r="8" fill="#4f6b58"/><rect x="247" y="82" width="6" height="6" fill="#4f6b58"/><path d="M236 132 L240 87 L260 87 L264 132 Z" fill="#4f6b58"/><path d="M184 96 L202 96" stroke="#2f4156" stroke-width="2.6" stroke-linecap="round"/><path d="M222 96 L240 96" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round"/><rect x="330" y="100" width="72" height="32" rx="2" fill="#b57d56"/><path d="M338 100 L344 82 L392 82 L396 100 Z" fill="#fffdf8" stroke="#8e5738" stroke-width="1.1"/><line x1="349" y1="88" x2="386" y2="88" stroke="#9c4a2f" stroke-width="1"/><line x1="347" y1="94" x2="388" y2="94" stroke="#2f4156" stroke-width="1"/><path d="M460 132 L460 86 L490 78 L490 124 Z" fill="#fffdf8" stroke="#9c4a2f" stroke-width="1.2"/><path d="M490 124 L490 78 L520 86 L520 132 Z" fill="#f5ede0" stroke="#9c4a2f" stroke-width="1.2"/><path d="M544 132 L544 86 L574 78 L574 124 Z" fill="#fffdf8" stroke="#2f4156" stroke-width="1.2"/><path d="M574 124 L574 78 L604 86 L604 132 Z" fill="#f5ede0" stroke="#2f4156" stroke-width="1.2"/><line x1="468" y1="96" x2="484" y2="92" stroke="#9c4a2f" stroke-width="0.9"/><line x1="580" y1="92" x2="596" y2="96" stroke="#2f4156" stroke-width="0.9"/><text x="212" y="28" font-family="serif" font-size="11" fill="#9c4a2f" text-anchor="middle">ναός · 우리가 살아 계신 하나님의 성전</text><text x="366" y="148" font-family="serif" font-size="10" fill="#4f6b58" text-anchor="middle">καθαρίσωμεν · 함께 서서</text><text x="532" y="58" font-family="serif" font-size="10.5" fill="#2f4156" text-anchor="middle">열린 긴장 (6:17 · 고전 5:10)</text></svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 성전이라 불린 약속과 바울이 함께 선 권면</span><span>고린도후서 6:16-7:1 · 「우리는 살아 계신 하나님의 성전」— 카타리소멘(깨끗하게 하자)</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">6장 16절은 다섯째 물음 뒤 곧바로 「우리는 살아 계신 하나님의 성전」이라 말합니다. 사본에 따라 「너희는」이라 전하기도 하지요. 이 편지에서 「성전」(ναός)은 6장 16절에만 두 번 나옵니다. <mark class="hl"><strong>바울은 성전을 건물의 모양이 아니라 하나님이 하시겠다고 하신 일들로 풀어 줍니다.</strong></mark> 하나님이 그들 가운데 거하고 두루 다니며, 하나님이 되고 맞아들이며 아버지가 되시겠다는 약속이지요. 이는 레위기 26장 12절 말씀과도 겹칩니다.</p>
+    <span class="break"></span>
+    <p class="essay-p">그 약속들 사이에는 「나와서 따로 있고 부정한 것을 만지지 말라」는 명령도 끼어 있습니다. 하나님이 이미 하신 일로 적힌 것은 「말씀하셨다」 하나뿐이지요. 거하시고 아버지가 되시겠다는 것은 모두 앞으로 하시겠다는 약속입니다. 집 건물을 성전이라 부르라는 뜻은 아닙니다. <mark class="hl"><strong>성전은 「우리」이며, 7장 1절은 이를 「이 약속」이라 받아 권면의 바탕으로 삼지요.</strong></mark></p>
+    <p class="essay-p">7장 1절에서 바울은 「사랑하는 자들아」 부르며 자기도 「우리」에 넣습니다. <mark class="hl"><strong>여기서 「깨끗하게 하자」(카타리소멘, καθαρίσωμεν)는 명령이 아니라 함께 하자고 권하는 말입니다.</strong></mark> 대상은 우리 자신이며, 하나님을 두려워하는 가운데 「육과 영의 온갖 더러운 것」을 씻자고 하지요. 이때 「영」은 사람의 영으로 읽힙니다. 바울이 「우리」로 닫으니 이 글도 7장 1절의 권면을 중심으로 봅니다. 다만 이 권면이 「나와서 따로 있고」를 대신하지는 않지요.</p>
+    <p class="essay-p">본문이 남겨 둔 긴장도 큽니다. <mark class="hl"><strong>바울은 고린도전서 5장 10절에서 사귀지 말라는 뜻이 아니라며 「세상 밖으로 나가야 할 것」이라 썼지요.</strong></mark> 6장 17절의 「나와서」와 같은 원어이지만 둘 사이를 본문은 풀지 않습니다. 누구를 가리키는 「그들」인지, 어디서 얼마나 나와야 하는지도 적혀 있지 않습니다. 약속과 깨끗하게 함의 순서도 「가졌으니」인지 「가진 채」인지 원어가 정하지 않지요. 6장 17절은 영접을 명령 뒤에 두며, 7장 1절을 중심으로 본 것도 이 글의 판단입니다.</p>
+  </div>
+
+  <footer class="foot"><span>002</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+
+<article class="page">
+  <header class="runhead"><b>약속을 가진 우리, 먼저 나를 묻고 몸과 손을 살피며 (고린도후서 6:14-7:1)</b><span>03 / 03</span></header>
+  <h2 class="subhead" style="margin-top:18px"><span class="subhead-num">Ⅲ.</span>식탁의 기도, 퇴근 전의 점검, 멈춰 선 자리</h2>
+
+  <figure style="margin-top:26px">
+    <div class="photo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 160" preserveAspectRatio="xMidYMid slice" role="img" aria-label="왼쪽 저녁 식탁에서 두 손을 모아 기도하는 가족, 가운데 퇴근 전 책상 위 시계와 보고서를 살피는 모습, 오른쪽 열린 문과 아버지의 따뜻한 빛 앞에 선 그림"><defs><linearGradient id="c1202_03_bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f5efe4"/><stop offset="55%" stop-color="#f7f1e5"/><stop offset="100%" stop-color="#fcf7ea"/></linearGradient><radialGradient id="c1202_03_door" cx="86%" cy="42%" r="28%"><stop offset="0%" stop-color="#f3c96b" stop-opacity="0.55"/><stop offset="100%" stop-color="#f3c96b" stop-opacity="0"/></radialGradient></defs><rect width="674" height="160" fill="url(#c1202_03_bg)"/><rect width="674" height="160" fill="url(#c1202_03_door)"/><rect x="0" y="132" width="674" height="28" fill="#e2d5bf"/><line x1="0" y1="132" x2="674" y2="132" stroke="#8e5738" stroke-width="1.1" stroke-opacity="0.45"/><line x1="104" y1="0" x2="104" y2="34" stroke="#754429" stroke-width="1.2"/><path d="M92 44 L116 44 L110 34 L98 34 Z" fill="#d9a441" stroke="#8e5738" stroke-width="0.9"/><circle cx="56" cy="76" r="7.5" fill="#2f4156"/><rect x="53" y="83" width="6" height="6" fill="#2f4156"/><path d="M44 132 L48 88 L64 88 L68 132 Z" fill="#2f4156"/><path d="M62 92 L78 96 L74 100" fill="none" stroke="#2f4156" stroke-width="2.6" stroke-linecap="round"/><path d="M48 92 L64 98 L74 100" fill="none" stroke="#2f4156" stroke-width="2.4" stroke-linecap="round"/><circle cx="75" cy="98" r="2.8" fill="#e8c4a6"/><circle cx="152" cy="76" r="7.5" fill="#9c4a2f"/><rect x="149" y="83" width="6" height="6" fill="#9c4a2f"/><path d="M140 132 L144 88 L160 88 L164 132 Z" fill="#9c4a2f"/><path d="M146 92 L130 96 L134 100" fill="none" stroke="#9c4a2f" stroke-width="2.6" stroke-linecap="round"/><path d="M160 92 L144 98 L134 100" fill="none" stroke="#9c4a2f" stroke-width="2.4" stroke-linecap="round"/><circle cx="133" cy="98" r="2.8" fill="#e8c4a6"/><rect x="68" y="100" width="72" height="32" rx="2" fill="#b57d56"/><ellipse cx="104" cy="98" rx="12" ry="3.5" fill="#fffdf8" stroke="#8e5738" stroke-width="0.9"/><rect x="258" y="96" width="130" height="36" rx="2" fill="#a37652"/><rect x="252" y="91" width="142" height="6" rx="2" fill="#754429"/><rect x="276" y="78" width="42" height="13" rx="1" fill="#fffdf8" stroke="#2f4156" stroke-width="1"/><line x1="282" y1="83" x2="312" y2="83" stroke="#2f4156" stroke-width="0.9"/><line x1="282" y1="87" x2="304" y2="87" stroke="#9c4a2f" stroke-width="0.9"/><rect x="357" y="81" width="6" height="7" fill="#754429"/><rect x="350" y="88" width="20" height="3" rx="1" fill="#2f4156"/><circle cx="360" cy="72" r="9" fill="#fffdf8" stroke="#2f4156" stroke-width="1.2"/><line x1="360" y1="72" x2="360" y2="66" stroke="#9c4a2f" stroke-width="1.2"/><line x1="360" y1="72" x2="365" y2="72" stroke="#2f4156" stroke-width="1.2"/><circle cx="232" cy="72" r="7.5" fill="#4f6b58"/><rect x="229" y="79" width="6" height="6" fill="#4f6b58"/><path d="M218 132 L222 84 L240 84 L244 132 Z" fill="#4f6b58"/><path d="M238 89 L276 86" stroke="#4f6b58" stroke-width="2.8" stroke-linecap="round"/><path d="M222 89 L216 102 L224 108" fill="none" stroke="#4f6b58" stroke-width="2.5" stroke-linecap="round"/><rect x="528" y="42" width="78" height="90" fill="#fff7e2" stroke="#8e5738" stroke-width="1.5"/><path d="M528 42 L554 50 L554 132 L528 132 Z" fill="#e8dcc5" stroke="#8e5738" stroke-width="1"/><circle cx="482" cy="76" r="8" fill="#2f4156"/><rect x="479" y="83" width="6" height="6" fill="#2f4156"/><path d="M468 132 L472 88 L492 88 L496 132 Z" fill="#2f4156"/><path d="M490 92 L508 98" stroke="#2f4156" stroke-width="2.6" stroke-linecap="round"/><path d="M472 92 L465 104" stroke="#2f4156" stroke-width="2.5" stroke-linecap="round"/><text x="104" y="148" font-family="serif" font-size="10.5" fill="#9c4a2f" text-anchor="middle">식탁 위 약속의 기도</text><text x="320" y="30" font-family="serif" font-size="10.5" fill="#4f6b58" text-anchor="middle">퇴근 전 몸과 손의 일</text><text x="564" y="28" font-family="serif" font-size="10.5" fill="#2f4156" text-anchor="middle">영접하여 아버지가 되고</text></svg>
+    </div>
+    <figcaption class="cut-caption"><span>▲ 식탁의 기도, 퇴근 전의 점검, 멈춰 선 자리</span><span>고린도후서 6:17-18 · 「내가 너희를 영접하여 너희에게 아버지가 되고」</span></figcaption>
+  </figure>
+
+  <div class="body">
+    <p class="dc essay-p">저녁 식탁이나 잠들기 전 집에서 기도할 때가 있습니다. 말씀대로 「내가 그들 가운데 거하며 두루 행하여」 이루어지기를 청하지요. 전능하신 주의 말씀이라는 18절에 기대더라도 나오라는 말씀은 사라지지 않습니다. 아버지라 부르는 마음이 하나님을 두려워함을 지우지도 않습니다. 퇴근하기 전 자리에 잠시 앉아서는 오늘 내 몸과 손이 쓴 근무 시간과 보고를 돌아보지요. <mark class="hl"><strong>믿지 않는 동료를 멀리하라는 뜻도, 이 돌아봄이 6장 17절의 나오라를 대신한다는 뜻도 아니지요.</strong></mark></p>
+    <p class="essay-p">물론 「그들 중에서 나오라」는 말씀 앞에서 멈춰 선 분도 계십니다. 상대인 「그들」이 누구인지, 어디까지 떠나야 하는지 모르거나 당장 나올 수 없는 까닭이지요. 이 글은 그 자리를 오늘의 누군가로 채우지 않으며, 명령이 거두어졌다 말하지도 않습니다. <mark class="hl"><strong>다만 6장 17절은 명령 뒤에 「내가 너희를 영접하여」를 두고, 18절에서 「아버지가 되고」로 잇습니다.</strong></mark> 풀리지 않은 물음을 풀린 척하지 않고 그대로 아뢰는 것이 오늘 할 일이지요.</p>
+  </div>
+  <section class="address">
+    <p class="essay-p">이 대목은 짝이 맞지 않는 멍에로 열려 바울과 함께 「우리 자신」 앞에 서는 일로 닫힙니다. 모임에서 나를 묻고, 식탁에서 약속을 청하며, 퇴근 전 몸과 손의 일을 돌아보지요. 주님, 주께서 「내가 그들 가운데 거하며 너희에게 아버지가 되겠다」고 말씀하셨습니다. 그 말씀에 기대어 하나님을 두려워하는 가운데 오늘 우리 몸과 손이 한 일을 주님 앞에 내놓습니다. <mark class="hl"><strong>짝이 맞지 않는 멍에가 무엇인지 묻게 하시고, 누구에게서 어디까지 떠나야 하는지 모르는 물음도 아뢰게 하소서.</strong></mark> 예수님의 이름으로 기도합니다. 아멘.</p>
+  </section>
+
+  <footer class="foot"><span>003</span><span>1단 / 18px · 1.8</span></footer>
+</article>
+</main>
+
+<div class="zoom" role="group" aria-label="지면 확대·축소">
+  <button type="button" id="zout" aria-label="축소">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg>
+  </button>
+  <output id="zval">100%</output>
+  <button type="button" id="zin" aria-label="확대">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg>
+  </button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const fontSizes = [14, 16, 18, 20, 22, 24.3, 26];
+  const defaultFontSize = 18;
+  let currentFontSize = 18;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function applyFontSize(size) {
+    currentFontSize = size;
+    document.documentElement.style.setProperty('--body-size', size + 'px');
+    document.documentElement.style.setProperty('--pull-size', size + 'px');
+    document.documentElement.style.setProperty('--addr-size', size + 'px');
+    const percent = Math.round((size / defaultFontSize) * 100) + '%';
+    document.getElementById('fontScaleDisplay').textContent = percent;
+    try {
+      localStorage.setItem('ait_html_font_size', size);
+    } catch(e) {}
+  }
+
+  function changeFontSize(delta) {
+    let idx = fontSizes.indexOf(currentFontSize);
+    if (idx === -1) idx = fontSizes.indexOf(defaultFontSize);
+    let nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < fontSizes.length) {
+      applyFontSize(fontSizes[nextIdx]);
+      showToast(`글자 크기 ${fontSizes[nextIdx]}px (${Math.round((fontSizes[nextIdx]/defaultFontSize)*100)}%)`);
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('ait_html_theme', next);
+    } catch(e) {}
+    showToast(next === 'dark' ? '다크 모드가 적용되었습니다.' : '라이트 모드가 적용되었습니다.');
+  }
+
+  function updateViewModeButton(mode) {
+    const btn = document.getElementById('viewModeBtn');
+    if (!btn) return;
+    if (mode === 'mobile') {
+      btn.textContent = '📄 A4뷰';
+      btn.title = 'A4 1단 지면 양식으로 보기';
+    } else {
+      btn.textContent = '📱 모바일뷰';
+      btn.title = '모바일 반응형 양식으로 보기';
+    }
+  }
+
+  function applyViewMode(mode, notify) {
+    document.body.setAttribute('data-view', mode);
+    updateViewModeButton(mode);
+    try {
+      localStorage.setItem('ait_html_view_mode', mode);
+    } catch(e) {}
+    if (notify) {
+      showToast(mode === 'mobile' ? '모바일 반응형 뷰가 적용되었습니다.' : 'A4 1단 지면 뷰가 적용되었습니다.');
+    }
+  }
+
+  function toggleViewMode() {
+    const current = document.body.getAttribute('data-view') || (window.innerWidth <= 840 ? 'mobile' : 'a4');
+    const next = current === 'mobile' ? 'a4' : 'mobile';
+    applyViewMode(next, true);
+  }
+
+  function sermonText() {
+    const title = document.getElementById('doc-title').innerText.trim();
+    const paragraphs = Array.from(document.querySelectorAll('.essay-p'))
+      .map(p => p.innerText.trim());
+    return `[${title}]\n\n${paragraphs.join('\n\n')}`;
+  }
+
+  async function copySermon() {
+    try {
+      await navigator.clipboard.writeText(sermonText());
+      showToast('본문 텍스트가 클립보드에 복사되었습니다.');
+    } catch (err) {
+      showToast('복사 기능을 지원하지 않습니다.');
+    }
+  }
+
+  async function shareSermon() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          url: window.location.href
+        });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('페이지 링크가 복사되었습니다.');
+    } catch (e) {
+      showToast('공유 기능을 지원하지 않는 환경입니다.');
+    }
+  }
+
+  (function(){
+    var book = document.getElementById('book');
+    var out = document.getElementById('zval');
+    var steps = [0.36, 0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5];
+    var i = 5;
+    function apply(){
+      book.style.zoom = steps[i];
+      out.textContent = Math.round(steps[i]*100) + '%';
+    }
+    document.getElementById('zout').addEventListener('click', function(){
+      if(i>0){ i--; apply(); }
+    });
+    document.getElementById('zin').addEventListener('click', function(){
+      if(i<steps.length-1){ i++; apply(); }
+    });
+  })();
+
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const savedTheme = localStorage.getItem('ait_html_theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      const savedSize = localStorage.getItem('ait_html_font_size');
+      if (savedSize && fontSizes.includes(Number(savedSize))) {
+        applyFontSize(Number(savedSize));
+      }
+    } catch(e) {}
+    updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+  });
+
+  window.addEventListener('resize', function() {
+    if (!document.body.getAttribute('data-view')) {
+      updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+    }
+  });
+</script>
+</body>
+</html>
