@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1329">
+<title>今天，在那条路上 — 路加福音随笔 — 单栏版面</title>
+<style>
+  :root{
+    --ink:#24302c;
+    --ink-2:#24302c;
+    --mute:#64748b;
+    --rule:#d8d0c6;
+    --rust:#9a4a2e;
+    --accent:#2563eb;
+    --paper:#fffdf8;
+    --desk:#e8e4de;
+    --toolbar-bg:rgba(255, 253, 248, 0.95);
+    --btn-bg:#f8fafc;
+    --body-size:18px;
+    --pull-size:18px;
+    --addr-size:18px;
+  }
+
+  [data-theme="dark"]{
+    --ink:#f1f5f9;
+    --ink-2:#f1f5f9;
+    --mute:#94a3b8;
+    --rule:#233554;
+    --rust:#60a5fa;
+    --accent:#3b82f6;
+    --paper:#152238;
+    --desk:#0b1329;
+    --toolbar-bg:rgba(21, 34, 56, 0.95);
+    --btn-bg:#0b1329;
+  }
+
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0}
+  body{
+    background-color:var(--desk);
+    color:var(--ink);
+    font-family:'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+    line-height:1.8;
+    word-break:normal;
+    padding:0 0 110px;
+    transition:background-color .2s, color .2s;
+  }
+
+  /* ---------- 顶部固定工具栏 ---------- */
+  #top-toolbar{
+    position:sticky;
+    top:0;
+    height:60px;
+    background:var(--toolbar-bg);
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    z-index:50;
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    margin-bottom:32px;
+    transition:background-color .2s, border-color .2s;
+  }
+  .toolbar-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    overflow:hidden;
+  }
+  .current-section-title{
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-size:0.95rem;
+    font-weight:600;
+    color:var(--ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+  }
+  .tool-btn{
+    background:var(--btn-bg);
+    border:1px solid var(--rule);
+    color:var(--ink);
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:0.85rem;
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-weight:500;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    transition:all .2s;
+  }
+  .tool-btn:hover{
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  .tool-btn:active{
+    transform:scale(.96);
+  }
+  #fontScaleDisplay{
+    font-size:0.85rem;
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-weight:600;
+    min-width:44px;
+    text-align:center;
+    color:var(--ink);
+  }
+
+  /* ---------- page (A4, 794×1123) ---------- */
+  .page{
+    width:794px; min-height:1123px;
+    margin:0 auto 40px;
+    background:var(--paper);
+    box-shadow:0 1px 2px rgba(0,0,0,.06), 0 12px 32px rgba(0,0,0,.14);
+    padding:44px 60px 28px;
+    display:flex; flex-direction:column;
+    transition:background-color .2s, color .2s, box-shadow .2s;
+  }
+  .runhead{
+    display:flex; justify-content:space-between; align-items:baseline; gap:20px;
+    padding-bottom:10px; border-bottom:1px solid var(--ink);
+    font-size:12px; letter-spacing:.08em;
+  }
+  .runhead b{font-weight:700}
+  .runhead span{color:var(--mute); white-space:nowrap}
+
+  .kicker{
+    margin:32px 0 0;
+    font-size:13px; font-weight:500;
+    letter-spacing:1px; color:var(--rust);
+  }
+  h1{
+    margin:12px 0 16px;
+    font-size:26px; line-height:1.4; font-weight:700; letter-spacing:-0.5px;
+    color:var(--ink);
+    word-break:normal;
+  }
+
+  /* ---------- 小标题（约 3 个 · 左侧强调线） ---------- */
+  h2.subhead{
+    margin:6px 0 14px;
+    padding:3px 0 3px 11px;
+    border-left:3.5px solid var(--rust);
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:700;
+    letter-spacing:-0.3px;
+    color:var(--rust);
+    word-break:normal;
+  }
+  h2.subhead .subhead-num{
+    font-family:'Songti SC', 'Noto Serif SC', 'SimSun', serif;
+    font-weight:700;
+    margin-right:5px;
+    opacity:0.92;
+  }
+
+  /* ---------- figure（页首通栏插图） ---------- */
+  figure{
+    margin:18px 0 26px;
+    width:100%;
+  }
+  .photo{
+    position:relative;
+    height:160px;
+    overflow:hidden;
+    background:#1a222d;
+    border-radius:2px;
+  }
+  .photo svg{display:block; width:100%; height:100%}
+  .cut-caption{
+    margin-top:6px;
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-size:11.5px;
+    color:var(--mute);
+    letter-spacing:.02em;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .cut-caption span:first-child{
+    font-weight:600;
+    color:var(--ink);
+  }
+  .cut-caption span:last-child{
+    font-style:italic;
+    opacity:0.88;
+    white-space:nowrap;
+  }
+
+  /* ---------- body（正文字体） ---------- */
+  .body{
+    display:block;
+    font-size:var(--body-size);
+    transition:font-size .2s ease;
+  }
+  .body::after{
+    content:"";
+    display:table;
+    clear:both;
+  }
+  .body p{
+    margin:0 0 24px 0;
+  }
+  .body p.dc::first-letter{
+    float:left; margin:4px 12px 0 0;
+    font-size:52px; line-height:.9; font-weight:700; color:var(--rust);
+  }
+  .body p.pull{
+    margin:20px 0 24px; padding:4px 0 4px 20px;
+    border-left:3px solid var(--rust);
+    font-size:var(--pull-size); line-height:1.8; font-weight:400; color:var(--ink);
+  }
+  .break{display:block; width:36px; height:1px; margin:20px auto 26px; background:var(--rust)}
+
+  /* 重点句荧光笔 + 粗体强调 */
+  mark.hl, .hl{
+    background:linear-gradient(to top, rgba(250, 204, 21, 0.24) 46%, transparent 46%);
+    color:var(--ink);
+    font-weight:700;
+    padding:0 2px;
+    border-radius:2px;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  strong.kw, .kw, .body strong, .address strong{
+    font-weight:700;
+    color:var(--ink);
+  }
+  [data-theme="dark"] mark.hl, [data-theme="dark"] .hl{
+    background:linear-gradient(to top, rgba(234, 179, 8, 0.22) 46%, transparent 46%);
+    color:#fef3c7;
+    font-weight:700;
+  }
+
+  /* 结尾段落 */
+  .address{
+    margin:12px 0 6px; padding:22px 0 2px;
+    border-top:1px solid var(--ink);
+    font-size:var(--addr-size);
+    transition:font-size .2s ease;
+  }
+  .address p{
+    margin:0 0 24px 0;
+    font-weight:400;
+  }
+
+  .foot{
+    margin-top:auto; padding-top:12px;
+    border-top:1px solid var(--rule);
+    display:flex; justify-content:space-between;
+    font-size:12px; color:var(--mute); letter-spacing:.04em;
+  }
+
+  /* ---------- zoom control ---------- */
+  .zoom{
+    position:fixed; left:50%; bottom:20px; transform:translateX(-50%);
+    display:flex; align-items:center; gap:4px;
+    padding:6px 10px; border-radius:999px;
+    background:var(--paper); border:1px solid var(--rule);
+    box-shadow:0 4px 18px rgba(0,0,0,.18);
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    z-index:10;
+  }
+  .zoom button{
+    width:40px; height:40px; border:0; border-radius:50%; background:transparent;
+    color:var(--mute); cursor:pointer; display:grid; place-items:center;
+  }
+  .zoom button:hover{background:var(--btn-bg); color:var(--ink)}
+  .zoom output{min-width:56px; text-align:center; font-size:13.5px; font-weight:600; color:var(--ink)}
+
+  /* ---------- 提示消息 ---------- */
+  #toast{
+    position:fixed; bottom:84px; left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:rgba(15, 23, 42, 0.92); color:#fff;
+    padding:12px 24px; border-radius:30px;
+    font-family:'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    font-size:0.9rem; opacity:0; transition:all .3s cubic-bezier(.4, 0, .2, 1);
+    pointer-events:none; z-index:1000; white-space:nowrap;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+  }
+  #toast.show{
+    transform:translateX(-50%) translateY(0); opacity:1;
+  }
+
+  /* ---------- A4 版式与手机自适应自动切换 + 手动切换 ---------- */
+  body[data-view="mobile"] #book{
+    zoom:1 !important;
+  }
+  body[data-view="mobile"] .page{
+    width:min(100% - 24px, 680px);
+    min-height:auto;
+    margin:0 auto 20px;
+    padding:28px 22px 22px;
+    border-radius:10px;
+  }
+  body[data-view="mobile"] .runhead{
+    flex-wrap:wrap;
+    gap:4px 10px;
+    font-size:11.5px;
+  }
+  body[data-view="mobile"] .kicker{margin-top:20px; font-size:12px}
+  body[data-view="mobile"] h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+  body[data-view="mobile"] h2.subhead{font-size:15.5px; margin:4px 0 12px}
+  body[data-view="mobile"] figure{
+    margin:14px 0 18px;
+    width:100%;
+    float:none;
+    max-width:none;
+    padding:0;
+    border:none;
+    box-shadow:none;
+    background:transparent;
+  }
+  body[data-view="mobile"] .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+  body[data-view="mobile"] .cut-caption{
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:11px;
+  }
+  body[data-view="mobile"] .cut-caption span:last-child{
+    white-space:nowrap;
+  }
+  body[data-view="mobile"] .body p{margin:0 0 18px 0}
+  body[data-view="mobile"] .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+  body[data-view="mobile"] .body p.pull{padding-left:14px; margin:16px 0 18px}
+  body[data-view="mobile"] .zoom{
+    display:none;
+  }
+
+  @media (max-width: 840px){
+    body{padding:0 0 48px}
+    #top-toolbar{
+      height:auto;
+      min-height:54px;
+      padding:8px 12px;
+      margin-bottom:16px;
+      flex-direction:column;
+      align-items:stretch;
+      gap:6px;
+    }
+    .toolbar-left{
+      display:flex;
+      justify-content:center;
+    }
+    .current-section-title{
+      font-size:0.84rem;
+      text-align:center;
+    }
+    .toolbar-right{
+      width:100%;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tool-btn{
+      padding:5px 9px;
+      font-size:0.8rem;
+    }
+    body:not([data-view="a4"]) #book{zoom:1 !important}
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 20px);
+      min-height:auto;
+      margin:0 auto 18px;
+      padding:26px 20px 20px;
+      border-radius:8px;
+    }
+    body:not([data-view="a4"]) .runhead{
+      flex-wrap:wrap;
+      gap:4px 10px;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .kicker{margin-top:20px; font-size:12px}
+    body:not([data-view="a4"]) h1{font-size:22px; line-height:1.38; margin:8px 0 12px}
+    body:not([data-view="a4"]) h2.subhead{font-size:15.5px; margin:4px 0 12px}
+    body:not([data-view="a4"]) figure{
+      margin:14px 0 18px;
+      width:100%;
+      float:none;
+      max-width:none;
+      padding:0;
+      border:none;
+      box-shadow:none;
+      background:transparent;
+    }
+    body:not([data-view="a4"]) .photo{height:clamp(120px, 34vw, 160px); border-radius:3px}
+    body:not([data-view="a4"]) .cut-caption{
+      flex-direction:row;
+      justify-content:space-between;
+      align-items:baseline;
+      font-size:11px;
+    }
+    body:not([data-view="a4"]) .cut-caption span:last-child{
+      white-space:nowrap;
+    }
+    body:not([data-view="a4"]) .body p{margin:0 0 18px 0}
+    body:not([data-view="a4"]) .body p.dc::first-letter{font-size:42px; margin:2px 8px 0 0}
+    body:not([data-view="a4"]) .body p.pull{padding-left:14px; margin:16px 0 18px}
+    body:not([data-view="a4"]) .zoom{display:none}
+  }
+
+  @media (max-width: 480px){
+    body:not([data-view="a4"]) .page{
+      width:calc(100% - 12px);
+      padding:22px 16px 18px;
+    }
+    body:not([data-view="a4"]) h1{font-size:20px}
+    body:not([data-view="a4"]) h2.subhead{font-size:14.5px}
+    body:not([data-view="a4"]) figure{margin:12px 0 16px; width:100%; float:none}
+    .tool-btn{padding:5px 8px; font-size:0.76rem}
+    #fontScaleDisplay{min-width:38px; font-size:0.78rem}
+  }
+
+  @media print{
+    @page{size:A4; margin:0}
+    body{background:#fff !important; color:#000 !important; padding:0}
+    #book{zoom:1 !important}
+    #top-toolbar,.zoom,#toast{display:none !important}
+    .page{width:794px !important; min-height:1123px !important; margin:0 !important; padding:44px 60px 28px !important; background:#fff !important; color:#000 !important; box-shadow:none !important; break-after:page}
+  }
+</style>
+</head>
+<body>
+
+<header id="top-toolbar">
+  <div class="toolbar-left">
+    <span class="current-section-title" id="currentSectionTitle">今天，在那条路上 — 路加福音随笔</span>
+  </div>
+  <div class="toolbar-right">
+    <button type="button" class="tool-btn" onclick="changeFontSize(-1)" title="缩小字号">字-</button>
+    <span id="fontScaleDisplay">100%</span>
+    <button type="button" class="tool-btn" onclick="changeFontSize(1)" title="放大字号">字+</button>
+    <button type="button" class="tool-btn" id="viewModeBtn" onclick="toggleViewMode()" title="切换 A4 版面 / 手机自适应视图">📱 手机版</button>
+    <button type="button" class="tool-btn" onclick="toggleTheme()" title="切换深色/浅色模式">🌓</button>
+    <button type="button" class="tool-btn" onclick="copySermon()" title="复制正文">📋 复制</button>
+    <button type="button" class="tool-btn" onclick="shareSermon()" title="分享">🔗 分享</button>
+  </div>
+</header>
+
+<main id="book">
+
+<!-- ============ 第 1 页 ============ -->
+<div class="page">
+  <div class="runhead"><b>日常的深思 · 随笔</b><span>2026-12-24（周四）· 路加福音</span></div>
+  <div class="kicker">LUKE — 向所有人敞开的福音</div>
+  <h1 id="doc-title">🌿 今天，在那条路上 — 路加福音随笔</h1>
+
+  <figure>
+    <div class="photo">
+      <svg viewBox="0 0 674 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="通往耶路撒冷的路 — 细密画风景">
+        <defs>
+          <linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2c3a63"/>
+            <stop offset="0.45" stop-color="#6b6472"/>
+            <stop offset="0.78" stop-color="#c99f6e"/>
+            <stop offset="1" stop-color="#ecd3a0"/>
+          </linearGradient>
+          <radialGradient id="s1glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f6e7b8" stop-opacity="0.9"/>
+            <stop offset="0.45" stop-color="#f0d492" stop-opacity="0.42"/>
+            <stop offset="1" stop-color="#f0d492" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="s1hA" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="4" stroke="#101624" stroke-width="0.55" stroke-opacity="0.32"/>
+          </pattern>
+          <pattern id="s1hB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="#0d1322" stroke-width="0.7" stroke-opacity="0.35"/>
+          </pattern>
+        </defs>
+        <rect width="674" height="160" fill="url(#s1sky)"/>
+        <circle cx="497" cy="92" r="66" fill="url(#s1glow)"/>
+        <circle cx="497" cy="92" r="13" fill="#f6e7b8" opacity="0.92"/>
+        <g stroke="#101624" stroke-width="1" fill="none" opacity="0.5" stroke-linecap="round">
+          <path d="M118 40 q4 -4 8 0 M129 35 q4 -4 8 0 M144 44 q4 -4 8 0"/>
+          <path d="M196 30 q3.5 -3.5 7 0 M206 27 q3.5 -3.5 7 0"/>
+        </g>
+        <path d="M0 96 L48 84 L96 92 L150 78 L210 90 L268 76 L330 88 L392 74 L452 86 L674 68 L674 160 L0 160 Z" fill="#4c5570" opacity="0.8"/>
+        <path d="M0 96 L48 84 L96 92 L150 78 L210 90 L268 76 L330 88 L392 74 L452 86 L674 68 L674 160 L0 160 Z" fill="url(#s1hA)"/>
+        <path d="M420 104 L470 84 L560 82 L640 96 L674 90 L674 160 L420 160 Z" fill="#39415c"/>
+        <path d="M420 104 L470 84 L560 82 L640 96 L674 90 L674 160 L420 160 Z" fill="url(#s1hB)" opacity="0.7"/>
+        <g fill="#161d30">
+          <rect x="472" y="84" width="96" height="12"/>
+          <rect x="476" y="76" width="5" height="10"/>
+          <rect x="496" y="72" width="6" height="14"/>
+          <rect x="548" y="74" width="5" height="12"/>
+          <path d="M516 74 q7 -9 14 0 z"/>
+          <rect x="560" y="78" width="4" height="8"/>
+        </g>
+        <rect x="472" y="84" width="96" height="3" fill="#0e1424"/>
+        <path d="M0 118 L70 106 L150 116 L230 104 L310 114 L400 102 L500 112 L674 98 L674 160 L0 160 Z" fill="#2b3348"/>
+        <path d="M0 118 L70 106 L150 116 L230 104 L310 114 L400 102 L500 112 L674 98 L674 160 L0 160 Z" fill="url(#s1hA)" opacity="0.8"/>
+        <path d="M34 160 C110 142 190 132 290 118 C370 106 440 98 484 90 L492 94 C446 104 376 112 296 124 C198 138 118 150 66 160 Z" fill="#d9cdb2" opacity="0.92"/>
+        <path d="M34 160 C110 142 190 132 290 118 C370 106 440 98 484 90 L492 94 C446 104 376 112 296 124 C198 138 118 150 66 160 Z" fill="url(#s1hA)" opacity="0.25"/>
+        <g fill="#b9ad92" opacity="0.8">
+          <ellipse cx="120" cy="150" rx="3" ry="1.2"/>
+          <ellipse cx="210" cy="136" rx="2.6" ry="1"/>
+          <ellipse cx="310" cy="121" rx="2.4" ry="1"/>
+          <ellipse cx="400" cy="106" rx="2.2" ry="0.9"/>
+        </g>
+        <g stroke="#0d1322" stroke-linecap="round" fill="none">
+          <circle cx="152" cy="122" r="3" fill="#0d1322" stroke="none"/>
+          <path d="M152 125 L151.4 134" stroke-width="2.2"/>
+          <path d="M151.4 127 L147 131 M151.4 127 L155.6 130.5" stroke-width="1.6"/>
+          <path d="M151.4 134 L148 142 M151.4 134 L154.6 141.5" stroke-width="1.8"/>
+          <path d="M160 118 L159 142" stroke-width="1.4"/>
+        </g>
+        <path d="M0 146 Q170 138 340 144 T674 132 L674 160 L0 160 Z" fill="#1a2134"/>
+        <path d="M0 146 Q170 138 340 144 T674 132 L674 160 L0 160 Z" fill="url(#s1hB)" opacity="0.6"/>
+        <g stroke="#101624" stroke-width="1" stroke-linecap="round" opacity="0.75" fill="none">
+          <path d="M60 146 l-3 -7 M60 146 l1 -8 M60 146 l4 -6"/>
+          <path d="M240 142 l-3 -7 M240 142 l1 -8 M240 142 l4 -6"/>
+          <path d="M470 138 l-3 -7 M470 138 l1 -8 M470 138 l4 -6"/>
+          <path d="M620 134 l-3 -7 M620 134 l1 -8 M620 134 l4 -6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cut-caption">
+      <span>▲ 通往耶路撒冷的路 — 定意前行的旅程</span>
+      <span>‘人子来，为要寻找、拯救失丧的人。’（路 19:10）</span>
+    </div>
+  </figure>
+
+  <div class="body">
+    <p class="pull essay-p">“人子来，为要寻找、拯救失丧的人。”（路 19:10）</p>
+  </div>
+
+  <h2 class="subhead"><span class="subhead-num">Ⅰ.</span> 毫不见外、走近我们的那一位</h2>
+  <div class="body">
+    <p class="essay-p dc">翻开路加福音，最先遇见的是这样一群人：当时的新闻边角里没有他们，宗教的正式名册上也没有他们。牧羊人成了未受邀请之宴席的首批宾客；撒玛利亚妇人在正午的暑热中，讲述自己全部的过往；税吏撒该涨红了脸，从树上下来；浪子拖着憔悴的身子，从远处走向父亲；十字架上的强盗只凭一句祷告，便得了乐园的应许。</p>
+    <p class="essay-p">身为医生的路加，在一幅从耶路撒冷延伸到罗马的辽阔地图上描绘耶稣。然而，这幅地图的中心既不是宫殿，也不是圣殿，而是那些干涸之地。在路加福音里，耶稣总是先走向那些边缘。<mark class="hl"><strong>居高位的被降下，居低位的被高举</strong></mark>（1:52）。这番颠倒过来的景象，正是路加福音的心跳。<mark class="hl"><strong>在那些我们屏住呼吸、匆匆走过的人面前，耶稣毫不见外地走近，呼唤他们的名字。</strong></mark></p>
+  </div>
+
+  <div class="foot"><span>日常的深思 | 路加福音随笔 · 1</span><span>2026-12-24（周四）</span></div>
+</div>
+
+<!-- ============ 第 2 页 ============ -->
+<div class="page">
+  <div class="runhead"><b>今天，在那条路上 — 续</b><span>路加福音随笔</span></div>
+
+  <figure>
+    <div class="photo">
+      <svg viewBox="0 0 674 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="今天临到的夜晚 — 伯利恒的牧羊人">
+        <defs>
+          <linearGradient id="s2sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b1329"/>
+            <stop offset="0.6" stop-color="#1d2b4a"/>
+            <stop offset="1" stop-color="#2e3d63"/>
+          </linearGradient>
+          <radialGradient id="s2star" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#f6e7b8" stop-opacity="0.95"/>
+            <stop offset="0.35" stop-color="#f3d27c" stop-opacity="0.4"/>
+            <stop offset="1" stop-color="#f3d27c" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="s2h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <line x1="0" y1="0" x2="0" y2="5" stroke="#0a0f1d" stroke-width="0.7" stroke-opacity="0.4"/>
+          </pattern>
+        </defs>
+        <rect width="674" height="160" fill="url(#s2sky)"/>
+        <g fill="#e8ecf7">
+          <circle cx="40" cy="24" r="1.1" opacity="0.8"/>
+          <circle cx="88" cy="48" r="0.9" opacity="0.6"/>
+          <circle cx="190" cy="60" r="0.8" opacity="0.5"/>
+          <circle cx="238" cy="30" r="1" opacity="0.7"/>
+          <circle cx="286" cy="14" r="1.2" opacity="0.8"/>
+          <circle cx="420" cy="20" r="1.1" opacity="0.75"/>
+          <circle cx="470" cy="44" r="0.9" opacity="0.6"/>
+          <circle cx="575" cy="58" r="0.8" opacity="0.5"/>
+          <circle cx="620" cy="22" r="1.1" opacity="0.8"/>
+          <circle cx="650" cy="66" r="0.9" opacity="0.55"/>
+          <circle cx="64" cy="76" r="0.8" opacity="0.45"/>
+          <circle cx="544" cy="76" r="0.8" opacity="0.45"/>
+        </g>
+        <g stroke="#f6e7b8" stroke-width="0.8" opacity="0.85" stroke-linecap="round">
+          <path d="M140 18 v7 M136.5 21.5 h7"/>
+          <path d="M520 26 v7 M516.5 29.5 h7"/>
+        </g>
+        <circle cx="337" cy="40" r="34" fill="url(#s2star)"/>
+        <path d="M337 18 L340 36 L358 40 L340 44 L337 62 L334 44 L316 40 L334 36 Z" fill="#f6e7b8"/>
+        <path d="M337 6 L338.4 34 M337 74 L338.4 46 M305 40 L333 40 M369 40 L341 40" stroke="#f3d27c" stroke-width="1.1" opacity="0.8"/>
+        <path d="M337 40 L300 104 L380 104 Z" fill="#f6e7b8" opacity="0.07"/>
+        <path d="M180 112 L260 92 L420 88 L540 100 L674 94 L674 160 L180 160 Z" fill="#1a2438"/>
+        <path d="M180 112 L260 92 L420 88 L540 100 L674 94 L674 160 L180 160 Z" fill="url(#s2h)" opacity="0.6"/>
+        <g fill="#0e1526">
+          <rect x="292" y="96" width="16" height="14"/>
+          <rect x="312" y="90" width="14" height="20"/>
+          <rect x="330" y="98" width="18" height="12"/>
+          <rect x="352" y="92" width="13" height="18"/>
+          <rect x="368" y="100" width="15" height="10"/>
+          <rect x="386" y="94" width="12" height="16"/>
+          <rect x="358" y="72" width="9" height="22"/>
+          <path d="M356 72 L362.5 64 L369 72 Z"/>
+        </g>
+        <g fill="#f3d27c" opacity="0.9">
+          <rect x="296" y="100" width="3" height="4"/>
+          <rect x="317" y="95" width="3" height="4"/>
+          <rect x="336" y="102" width="3" height="4"/>
+          <rect x="356" y="97" width="3" height="4"/>
+          <rect x="391" y="99" width="3" height="4"/>
+        </g>
+        <path d="M0 128 Q160 118 320 126 T674 120 L674 160 L0 160 Z" fill="#141b2e"/>
+        <path d="M0 128 Q160 118 320 126 T674 120 L674 160 L0 160 Z" fill="url(#s2h)" opacity="0.75"/>
+        <g fill="#0c1120">
+          <ellipse cx="120" cy="140" rx="9" ry="5.5"/>
+          <circle cx="111" cy="136" r="3"/>
+          <ellipse cx="158" cy="146" rx="10" ry="6"/>
+          <circle cx="148" cy="142" r="3.2"/>
+          <ellipse cx="205" cy="138" rx="8" ry="5"/>
+          <circle cx="197" cy="134" r="2.8"/>
+          <ellipse cx="560" cy="142" rx="9" ry="5.5"/>
+          <circle cx="551" cy="138" r="3"/>
+          <ellipse cx="240" cy="148" rx="10" ry="6"/>
+          <circle cx="230" cy="144" r="3.2"/>
+        </g>
+        <g stroke="#0c1120" stroke-linecap="round" fill="none">
+          <circle cx="470" cy="112" r="3.6" fill="#0c1120" stroke="none"/>
+          <path d="M470 116 L469 128" stroke-width="3"/>
+          <path d="M469 120 L463 124 M469 120 L475 123" stroke-width="2"/>
+          <path d="M469 128 L465 140 M469 128 L473 139.5" stroke-width="2.4"/>
+          <path d="M479 106 L477 142" stroke-width="1.6"/>
+          <circle cx="520" cy="124" r="3.4" fill="#0c1120" stroke="none"/>
+          <path d="M520 128 L519 137" stroke-width="2.8"/>
+          <path d="M519 131 L514 135" stroke-width="1.8"/>
+          <path d="M519 137 L515 143 M519 137 L524 142.5" stroke-width="2.2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cut-caption">
+      <span>▲ 今天在大卫的城里，救主降生了 — 牧羊人之夜</span>
+      <span>‘恩典不是预约制，而是今天的粮食’</span>
+    </div>
+  </figure>
+
+  <h2 class="subhead"><span class="subhead-num">Ⅱ.</span> 名为“今天”的恩典</h2>
+  <div class="body">
+    <p class="essay-p">路加福音喜欢用“今天”这个词。天使对牧羊人说：<mark class="hl"><strong>“今天在大卫的城里，为你们生了救主”</strong></mark>（2:11）。对十字架上的强盗，耶稣说：“今日你要同我在乐园里了”（23:43）；在撒该的那棵树下，祂说：“今天救恩到了这家”（19:9）。</p>
+    <p class="essay-p">在这个“今天”面前，我们暂且停下来，缓一口气。我们常把救恩当作远方的盼望：总有一天，以后吧，等我准备好了。然而，路加所传的福音总是临到今天。在尚未预备好之人的今天，在崩塌的今天，在渴望重新开始的今天，救主走来了。<mark class="hl"><strong>恩典不是预约制，而是今天的粮食</strong></mark>——在牧羊人的夜空下，在强盗的十字架旁，路加把这一点再次铭刻下来。</p>
+  </div>
+
+  <h2 class="subhead"><span class="subhead-num">Ⅲ.</span> 定意前行的那一位，与我</h2>
+  <div class="body">
+    <p class="essay-p">路加福音的正中间，有这样一句话：<mark class="hl"><strong>“他就定意向耶路撒冷去”</strong></mark>（9:51）。从这里开始，这卷福音书成了一部游记。这是一段走向目的地的旅程，而目的地就是十字架。在这条路上，耶稣是祷告的那一位，也是被圣灵充满的那一位。遇见受苦的人，祂便停下脚步；对门徒，祂说：‘你也来跟从这条路。’</p>
+    <p class="essay-p">既然如此，这部游记就还没有结束。路加福音的第二卷——使徒行传正是这样告诉我们的。跟随耶稣的那条路，借着门徒延伸到今天的城市与街巷，如今也通到了我的一天。<mark class="hl"><strong>上班的路与集市，餐桌与病榻，就是我的耶路撒冷之路。</strong></mark></p>
+  </div>
+
+  <div class="address">
+    <p class="essay-p">路加福音今天依然在问：在我定意前行的路上，我遇见谁，又邀请谁？<mark class="hl"><strong>愿那位来寻找失丧之人的主，祂的“今天”，也临到我的今天。</strong></mark></p>
+  </div>
+
+  <div class="foot"><span>#路加福音 #随笔 #日常的深思 #万人的救主 #今天的恩典 #圣经随笔 #默想</span><span>2</span></div>
+</div>
+
+</main>
+
+<div class="zoom" role="group" aria-label="版面缩放">
+  <button type="button" id="zout" aria-label="缩小">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg>
+  </button>
+  <output id="zval">100%</output>
+  <button type="button" id="zin" aria-label="放大">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg>
+  </button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  const fontSizes = [14, 16, 18, 20, 22, 24.3, 26];
+  const defaultFontSize = 18;
+  let currentFontSize = 18;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function applyFontSize(size) {
+    currentFontSize = size;
+    document.documentElement.style.setProperty('--body-size', size + 'px');
+    document.documentElement.style.setProperty('--pull-size', size + 'px');
+    document.documentElement.style.setProperty('--addr-size', size + 'px');
+    const percent = Math.round((size / defaultFontSize) * 100) + '%';
+    document.getElementById('fontScaleDisplay').textContent = percent;
+    try {
+      localStorage.setItem('ait_html_font_size', size);
+    } catch(e) {}
+  }
+
+  function changeFontSize(delta) {
+    let idx = fontSizes.indexOf(currentFontSize);
+    if (idx === -1) idx = fontSizes.indexOf(defaultFontSize);
+    let nextIdx = idx + delta;
+    if (nextIdx >= 0 && nextIdx < fontSizes.length) {
+      applyFontSize(fontSizes[nextIdx]);
+      showToast(`字号 ${fontSizes[nextIdx]}px (${Math.round((fontSizes[nextIdx]/defaultFontSize)*100)}%)`);
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem('ait_html_theme', next);
+    } catch(e) {}
+    showToast(next === 'dark' ? '已切换为深色模式。' : '已切换为浅色模式。');
+  }
+
+  function updateViewModeButton(mode) {
+    const btn = document.getElementById('viewModeBtn');
+    if (!btn) return;
+    if (mode === 'mobile') {
+      btn.textContent = '📄 A4版';
+      btn.title = '以 A4 单栏版面查看';
+    } else {
+      btn.textContent = '📱 手机版';
+      btn.title = '以手机自适应版式查看';
+    }
+  }
+
+  function applyViewMode(mode, notify) {
+    document.body.setAttribute('data-view', mode);
+    updateViewModeButton(mode);
+    try {
+      localStorage.setItem('ait_html_view_mode', mode);
+    } catch(e) {}
+    if (notify) {
+      showToast(mode === 'mobile' ? '已切换为手机自适应视图。' : '已切换为 A4 单栏版面。');
+    }
+  }
+
+  function toggleViewMode() {
+    const current = document.body.getAttribute('data-view') || (window.innerWidth <= 840 ? 'mobile' : 'a4');
+    const next = current === 'mobile' ? 'a4' : 'mobile';
+    applyViewMode(next, true);
+  }
+
+  function sermonText() {
+    const title = document.getElementById('doc-title').innerText.trim();
+    const paragraphs = Array.from(document.querySelectorAll('.essay-p'))
+      .map(p => p.innerText.trim());
+    return `[${title}]\n\n${paragraphs.join('\n\n')}`;
+  }
+
+  async function copySermon() {
+    try {
+      await navigator.clipboard.writeText(sermonText());
+      showToast('正文已复制到剪贴板。');
+    } catch (err) {
+      showToast('不支持复制功能。');
+    }
+  }
+
+  async function shareSermon() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: document.title,
+          url: window.location.href
+        });
+        return;
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('页面链接已复制。');
+    } catch (e) {
+      showToast('当前环境不支持分享功能。');
+    }
+  }
+
+  (function(){
+    var book = document.getElementById('book');
+    var out = document.getElementById('zval');
+    var steps = [0.36, 0.5, 0.67, 0.8, 0.9, 1, 1.1, 1.25, 1.5];
+    var i = 5;
+    function apply(){
+      book.style.zoom = steps[i];
+      out.textContent = Math.round(steps[i]*100) + '%';
+    }
+    document.getElementById('zout').addEventListener('click', function(){
+      if(i>0){ i--; apply(); }
+    });
+    document.getElementById('zin').addEventListener('click', function(){
+      if(i<steps.length-1){ i++; apply(); }
+    });
+  })();
+
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      const savedTheme = localStorage.getItem('ait_html_theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      const savedSize = localStorage.getItem('ait_html_font_size');
+      if (savedSize && fontSizes.includes(Number(savedSize))) {
+        applyFontSize(Number(savedSize));
+      }
+    } catch(e) {}
+    updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+  });
+
+  window.addEventListener('resize', function() {
+    if (!document.body.getAttribute('data-view')) {
+      updateViewModeButton(window.innerWidth <= 840 ? 'mobile' : 'a4');
+    }
+  });
+</script>
+</body>
+</html>
